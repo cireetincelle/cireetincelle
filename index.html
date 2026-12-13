@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<script type="importmap">{ "imports": { "three": "./js/lib/three.module.min.js" } }</script>
 <script>
   /* Prépare les animations avant l'affichage ; l'ouverture n'est jouée qu'une fois par visite */
   (function (h) {
@@ -70,11 +71,46 @@
 
   <div class="defile" aria-hidden="true"><div class="defile-in" data-defile></div></div>
 
-  <ul class="atouts" aria-label="Ce qui fait nos bougies">
-    <li><strong>Cire de soja</strong><span>Une cire végétale qui brûle doucement.</span></li>
-    <li><strong>Parfums de Grasse</strong><span>Des senteurs choisies dans la capitale du parfum.</span></li>
-    <li><strong>Fait main</strong><span>Coulé en petites quantités, décor posé un à un.</span></li>
-  </ul>
+  <!-- LA BOUGIE EN 3D, PIÈCE PAR PIÈCE -->
+  <section class="histoire" data-histoire aria-label="Une bougie, pièce par pièce">
+    <div class="histoire-scene" data-scene>
+      <canvas class="histoire-toile" data-toile aria-hidden="true"></canvas>
+      <div class="histoire-textes">
+        <div class="chap" data-chap>
+          <p class="surtitre">Pièce par pièce</p>
+          <h2>Une bougie, faite à la main</h2>
+          <p>Descendez doucement&nbsp;: on vous la démonte.</p>
+        </div>
+        <div class="chap" data-chap>
+          <p class="surtitre">01 · La cire</p>
+          <h2>Une cire végétale de soja</h2>
+          <p>Elle brûle doucement, et elle est coulée à la main dans chaque pot.</p>
+        </div>
+        <div class="chap" data-chap>
+          <p class="surtitre">02 · Le parfum</p>
+          <h2>Des parfums venus de Grasse</h2>
+          <p>Quatorze senteurs choisies dans la capitale du parfum.</p>
+          <p class="senteurs" aria-hidden="true"><span data-senteur>Violette</span><span data-senteur>Pivoine</span><span data-senteur>Fleur de coton</span><span data-senteur>Piña colada</span></p>
+        </div>
+        <div class="chap" data-chap>
+          <p class="surtitre">03 · Les décors</p>
+          <h2>Posés un à un</h2>
+          <p>Fleurs, cœurs, coquillages&nbsp;: de petites formes en cire, moulées puis posées à la main. Deux bougies ne sont jamais tout à fait pareilles.</p>
+        </div>
+        <div class="chap" data-chap>
+          <p class="surtitre">04 · L'étincelle</p>
+          <h2>Il ne reste qu'à l'allumer.</h2>
+          <div class="boutons">
+            <a class="btn btn-clair" href="#bougies">Choisir ma bougie</a>
+            <a class="btn btn-contour-clair" href="#fondants">Voir les fondants</a>
+          </div>
+        </div>
+      </div>
+      <div class="histoire-points" aria-hidden="true">
+        <button type="button" tabindex="-1" data-point></button><button type="button" tabindex="-1" data-point></button><button type="button" tabindex="-1" data-point></button><button type="button" tabindex="-1" data-point></button><button type="button" tabindex="-1" data-point></button>
+      </div>
+    </div>
+  </section>
 
   <!-- BOUGIES -->
   <section class="rayon" id="bougies" aria-labelledby="t-bougies">
@@ -343,5 +379,19 @@
 
 <script src="js/site.js"></script>
 <script src="js/mouvement.js"></script>
+<script type="module">
+  /* La bougie 3D n'est chargée qu'à l'approche de sa partie ; sans 3D, les textes restent lisibles */
+  var s = document.querySelector('[data-histoire]');
+  var ok = (function () { try { var c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
+  var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (s && ok && !calme) {
+    var lance = false;
+    new IntersectionObserver(function (es, o) {
+      if (!es[0].isIntersecting || lance) return;
+      lance = true; o.disconnect();
+      import('./js/bougie3d.js').then(function (m) { m.demarrer(s); }).catch(function () { s.classList.add('sans3d'); });
+    }, { rootMargin: '1200px 0px' }).observe(s);
+  } else if (s) s.classList.add('sans3d');
+</script>
 </body>
 </html>

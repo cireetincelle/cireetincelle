@@ -104,13 +104,6 @@ legend { font: 500 .78rem/1 var(--sans); letter-spacing: .14em; text-transform: 
 .defile span::after { content: ''; width: 9px; height: 9px; background: #C9A27A; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
 @keyframes defile { to { transform: translateX(-50%); } }
 
-.atouts { list-style: none; margin: 0 auto; padding: 8px var(--bord) 40px; max-width: var(--large); display: grid; gap: 0; }
-.atouts li { border-top: 1px solid var(--ligne); padding: 16px 0; display: grid; gap: 2px; }
-.atouts strong { font-family: var(--serif); font-weight: 600; font-size: 1.35rem; }
-.atouts span { color: var(--doux); font-size: .95rem; }
-@media (min-width: 760px) {
-  .atouts { grid-template-columns: repeat(3, 1fr); gap: 32px; }
-}
 
 /* Rayons */
 .rayon { padding: 64px var(--bord); }
@@ -481,3 +474,49 @@ html { scrollbar-gutter: stable; }
   .toast { top: auto; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px); }
   .toast.vu { transform: translate(-50%, 0); }
 }
+
+/* La bougie en 3D, pièce par pièce (défilement épinglé) */
+@property --f1 { syntax: '<color>'; inherits: true; initial-value: #FBF8F3; }
+@property --f2 { syntax: '<color>'; inherits: true; initial-value: #E9DFD0; }
+.histoire { position: relative; height: 480vh; background: var(--creme); }
+.histoire-scene {
+  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+  background: radial-gradient(120% 80% at 50% 34%, var(--f1) 0%, var(--f2) 72%);
+  color: var(--encre); transition: color .6s ease;
+}
+.histoire-toile { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.histoire-textes { position: absolute; left: var(--bord); right: calc(var(--bord) + 26px); bottom: max(28px, env(safe-area-inset-bottom)); min-height: 34%; }
+.chap { position: absolute; left: 0; right: 0; bottom: 0; opacity: 0; transform: translateY(20px); pointer-events: none; transition: opacity .45s ease, transform .55s cubic-bezier(.2,.7,.2,1); }
+.chap.vu { opacity: 1; transform: none; pointer-events: auto; transition-delay: .15s; }
+.chap.parti { transform: translateY(-20px); }
+.chap h2 { font-size: clamp(2rem, 8.5vw, 3.6rem); margin-bottom: 12px; text-wrap: balance; }
+.chap p:not(.surtitre) { color: inherit; opacity: .78; max-width: 26em; margin-bottom: .6em; }
+.histoire-scene.nuit { color: #F7EDE0; }
+.histoire-scene.nuit .surtitre { color: #E9B989; }
+.senteurs { display: flex; flex-wrap: wrap; gap: 6px 14px; font-family: var(--serif); font-style: italic; font-size: 1.25rem; opacity: 1 !important; }
+.senteurs span { opacity: .35; transition: opacity .4s ease; }
+.senteurs span.vu { opacity: 1; }
+.histoire-points { position: absolute; right: calc(var(--bord) - 6px); top: 50%; transform: translateY(-50%); display: grid; gap: 4px; }
+.histoire-points button { width: 22px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.histoire-points button::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .3; transition: transform .3s ease, opacity .3s ease; }
+.histoire-points button.vu::after { opacity: 1; transform: scale(1.5); }
+.btn-clair { background: #F7EDE0; color: #2A1D16; border-color: #F7EDE0; }
+.btn-contour-clair { background: transparent; color: #F7EDE0; border-color: rgba(247,237,224,.6); }
+.histoire .boutons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+@media (min-width: 900px) {
+  .histoire-textes { left: max(var(--bord), calc(50% - var(--large) / 2)); right: auto; width: 40%; top: 50%; bottom: auto; transform: translateY(-50%); min-height: 0; }
+  .chap { top: 0; bottom: auto; transform: translateY(calc(-50% + 20px)); }
+  .chap.vu { transform: translateY(-50%); }
+  .chap.parti { transform: translateY(calc(-50% - 20px)); }
+  .histoire-scene { background: radial-gradient(70% 90% at 68% 50%, var(--f1) 0%, var(--f2) 75%); }
+}
+/* Sans 3D ou avec « réduire les animations » : tous les textes, à la suite */
+.histoire.sans3d { height: auto; }
+.histoire.sans3d .histoire-scene { color: var(--encre) !important; position: static; height: auto; padding: 56px var(--bord); background: var(--papier); }
+.histoire.sans3d .histoire-toile, .histoire.sans3d .histoire-points { display: none; }
+.histoire.sans3d .histoire-textes { position: static; transform: none; width: auto; max-width: var(--large); margin: 0 auto; display: grid; gap: 34px; }
+.histoire.sans3d .chap { position: static; opacity: 1; transform: none; pointer-events: auto; }
+.histoire.sans3d .btn-clair { background: var(--encre); color: var(--papier); border-color: var(--encre); }
+.histoire.sans3d .btn-contour-clair { color: var(--encre); border-color: var(--encre); }
+.histoire.sans3d .chap:first-child p:last-child { display: none; }
+.histoire.sans3d .senteurs span { opacity: 1; }
