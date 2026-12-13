@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cire &amp; Étincelle · Bougies et fondants faits main à Auberchicourt</title>
+<meta name="description" content="Bougies et fondants parfumés faits main à Auberchicourt : cire végétale de soja, parfums de Grasse. Commande par SMS, retrait sur place, paiement en espèces.">
+<meta name="theme-color" content="#F4EFE6">
+<meta property="og:title" content="Cire & Étincelle · Bougies & Fondants">
+<meta property="og:description" content="Bougies et fondants parfumés faits main à Auberchicourt. Commande par SMS.">
+<meta property="og:image" content="img/accueil.webp">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  /* Prépare les animations avant l'affichage ; l'ouverture n'est jouée qu'une fois par visite */
+  (function (h) {
+    h.classList.add('js');
+    try {
+      var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!calme && !sessionStorage.getItem('ce.ouverture')) h.classList.add('ouvre');
+    } catch (e) {}
+  })(document.documentElement);
+</script>
+</head>
+<body>
+
+<div class="ouverture" data-ouverture aria-hidden="true">
+  <div class="ouverture-logo"><img src="img/logo.png" alt="" width="670" height="385"><span class="ouverture-eti"></span></div>
+</div>
+
+<div class="bande">Fait main à Auberchicourt <span class="pt">·</span> Commande par SMS</div>
+
+<header class="tete">
+  <div class="tete-in">
+    <a href="#haut" class="tete-logo" aria-label="Cire &amp; Étincelle, retour en haut"><img src="img/logo.png" alt="Cire &amp; Étincelle, Bougies &amp; Fondants" width="670" height="385"><span class="scintille" aria-hidden="true"></span></a>
+    <nav class="tete-nav" aria-label="Rubriques">
+      <a href="#bougies">Bougies</a>
+      <a href="#fondants">Fondants</a>
+      <a href="#offres">Offres</a>
+      <a href="#commander">Commander</a>
+    </nav>
+    <button class="btn-panier" type="button" data-ouvrir-panier>
+      Ma commande <span class="nb" data-nb hidden>0</span>
+    </button>
+  </div>
+</header>
+
+<main id="haut">
+
+  <!-- ACCUEIL -->
+  <section class="accueil">
+    <figure class="accueil-photo">
+      <div class="cadre" data-cadre><img src="img/accueil.webp" alt="Deux bougies Violette dans leurs pots en verre, avec des fondants en forme de fleurs et de cœurs" width="932" height="1000" fetchpriority="high" data-profondeur></div>
+    </figure>
+    <div class="accueil-texte">
+      <p class="surtitre a-entre">Bougies &amp; fondants parfumés</p>
+      <!-- Phrase d'accueil écrite par Timéo -->
+      <h1 data-lignes>Cire de soja, parfums de Grasse, et tout est fait main&nbsp;: pour une délicieuse odeur dans toute la maison.</h1>
+      <p class="chapo a-entre">Bougies et fondants coulés à la main à Auberchicourt. Vous choisissez ici, vous commandez par SMS, vous récupérez sur place.</p>
+      <div class="boutons a-entre">
+        <a class="btn" href="#bougies">Voir les bougies</a>
+        <a class="btn btn-contour" href="#fondants">Voir les fondants</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="defile" aria-hidden="true"><div class="defile-in" data-defile></div></div>
+
+  <ul class="atouts" aria-label="Ce qui fait nos bougies">
+    <li><strong>Cire de soja</strong><span>Une cire végétale qui brûle doucement.</span></li>
+    <li><strong>Parfums de Grasse</strong><span>Des senteurs choisies dans la capitale du parfum.</span></li>
+    <li><strong>Fait main</strong><span>Coulé en petites quantités, décor posé un à un.</span></li>
+  </ul>
+
+  <!-- BOUGIES -->
+  <section class="rayon" id="bougies" aria-labelledby="t-bougies">
+    <div class="rayon-tete">
+      <p class="surtitre">La collection</p>
+      <h2 id="t-bougies">Les bougies</h2>
+      <p>Deux formats, quatorze parfums. Chaque bougie est décorée de petites formes en cire&nbsp;: fleurs, coquillages, tortues.</p>
+    </div>
+
+    <div class="choix" data-produit="bougie">
+      <figure class="choix-photo" data-photo></figure>
+
+      <div class="choix-panneau">
+        <fieldset>
+          <legend>1. Le format</legend>
+          <div class="formats">
+            <label class="format">
+              <input type="radio" name="b-format" value="petit" checked>
+              <span class="format-nom">Petit format</span>
+              <span class="format-detail">Pot bas, environ 120&nbsp;g</span>
+              <span class="prix">9 €</span>
+            </label>
+            <label class="format">
+              <input type="radio" name="b-format" value="grand">
+              <span class="format-nom">Grand format</span>
+              <span class="format-detail">Pot haut, environ 220&nbsp;g</span>
+              <span class="prix">14 €</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Le parfum <span class="choisi" data-choisi></span></legend>
+          <div class="parfums" data-parfums></div>
+        </fieldset>
+
+        <div class="ajout">
+          <div class="qte" data-qte>
+            <button type="button" data-moins aria-label="Une de moins">−</button>
+            <output data-val>1</output>
+            <button type="button" data-plus aria-label="Une de plus">+</button>
+          </div>
+          <button type="button" class="btn btn-plein" data-ajouter>Ajouter · <span data-total>9 €</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FONDANTS -->
+  <section class="rayon rayon-alt" id="fondants" aria-labelledby="t-fondants">
+    <div class="rayon-tete">
+      <p class="surtitre">À faire fondre</p>
+      <h2 id="t-fondants">Les fondants</h2>
+      <p>Des petites formes en cire parfumée, sans mèche, à poser dans un brûle-parfum. Trois tailles, quinze parfums.</p>
+    </div>
+
+    <div class="choix" data-produit="fondant">
+      <figure class="choix-photo" data-photo></figure>
+
+      <div class="choix-panneau">
+        <fieldset>
+          <legend>1. La taille</legend>
+          <div class="formats formats-3">
+            <label class="format">
+              <input type="radio" name="f-format" value="petit" checked>
+              <span class="format-nom">Petit</span>
+              <span class="format-detail">Cœur</span>
+              <span class="prix">0,50 €</span>
+            </label>
+            <label class="format">
+              <input type="radio" name="f-format" value="moyen">
+              <span class="format-nom">Moyen</span>
+              <span class="format-detail">Nuage, coquillage, fleur</span>
+              <span class="prix">1,50 €</span>
+            </label>
+            <label class="format">
+              <input type="radio" name="f-format" value="grand">
+              <span class="format-nom">Grand 3D</span>
+              <span class="format-detail">Rose, arbre de vie</span>
+              <span class="prix">2,50 €</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Le parfum <span class="choisi" data-choisi></span></legend>
+          <div class="parfums" data-parfums></div>
+        </fieldset>
+
+        <div class="ajout">
+          <div class="qte" data-qte>
+            <button type="button" data-moins aria-label="Un de moins">−</button>
+            <output data-val>1</output>
+            <button type="button" data-plus aria-label="Un de plus">+</button>
+          </div>
+          <button type="button" class="btn btn-plein" data-ajouter>Ajouter · <span data-total>0,50 €</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mode-emploi">
+      <div>
+        <h3>Comment ça marche, un fondant&nbsp;?</h3>
+        <p>Posez un fondant dans la coupelle d'un brûle-parfum et allumez une bougie chauffe-plat en dessous. La cire fond doucement et le parfum se diffuse dans la pièce, sans flamme sur la cire.</p>
+        <p class="repere"><strong>Environ 3 jours de parfum</strong> par fondant, à raison de 8 heures par jour.</p>
+      </div>
+      <div class="bruleur">
+        <p class="bruleur-nom">Pas de brûle-parfum&nbsp;?</p>
+        <p>Le brûleur en céramique, prêt à l'emploi.</p>
+        <p class="prix prix-grand">3 €</p>
+        <button type="button" class="btn btn-contour" data-ajout-direct="bruleur">Ajouter le brûleur</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFRES -->
+  <section class="rayon" id="offres" aria-labelledby="t-offres">
+    <div class="rayon-tete">
+      <p class="surtitre">Pour essayer plusieurs parfums</p>
+      <h2 id="t-offres">Les lots</h2>
+    </div>
+
+    <article class="offre-vedette">
+      <img src="img/fondant-etreinte-poudree.webp" alt="Fondants en forme de roses, d'arbres de vie, de nuages et de cœurs" width="750" height="1000">
+      <div class="offre-texte">
+        <p class="surtitre">Le plus simple pour commencer</p>
+        <h3>Le Pack Découverte</h3>
+        <p>Un grand fondant 3D, deux moyens et quatre petits cœurs&nbsp;: sept fondants pour trouver vos parfums préférés.</p>
+        <p class="prix prix-grand">6,50 €</p>
+        <label class="mini-choix">Parfums
+          <select data-parfum-lot="decouverte"></select>
+        </label>
+        <button type="button" class="btn btn-plein" data-ajout-direct="decouverte">Ajouter le Pack Découverte</button>
+      </div>
+    </article>
+
+    <div class="lots">
+      <article class="lot">
+        <h3>5 petits cœurs</h3>
+        <p class="lot-eco">au lieu de <s>2,50 €</s></p>
+        <p class="prix prix-grand">2 €</p>
+        <label class="mini-choix">Parfums <select data-parfum-lot="lot-petits"></select></label>
+        <button type="button" class="btn btn-contour" data-ajout-direct="lot-petits">Ajouter</button>
+      </article>
+      <article class="lot">
+        <h3>3 moyens</h3>
+        <p class="lot-eco">au lieu de <s>4,50 €</s></p>
+        <p class="prix prix-grand">4 €</p>
+        <label class="mini-choix">Parfums <select data-parfum-lot="lot-moyens"></select></label>
+        <button type="button" class="btn btn-contour" data-ajout-direct="lot-moyens">Ajouter</button>
+      </article>
+      <article class="lot">
+        <h3>3 grands 3D</h3>
+        <p class="lot-eco">au lieu de <s>7,50 €</s></p>
+        <p class="prix prix-grand">6,50 €</p>
+        <label class="mini-choix">Parfums <select data-parfum-lot="lot-grands"></select></label>
+        <button type="button" class="btn btn-contour" data-ajout-direct="lot-grands">Ajouter</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- COMMANDER -->
+  <section class="rayon rayon-alt" id="commander" aria-labelledby="t-commander">
+    <div class="rayon-tete">
+      <p class="surtitre">Simple et sans compte</p>
+      <h2 id="t-commander">Comment commander</h2>
+    </div>
+    <ol class="etapes">
+      <li><span class="num">1</span><h3>Choisissez</h3><p>Ajoutez vos bougies et vos fondants à votre commande, sur cette page.</p></li>
+      <li><span class="num">2</span><h3>Envoyez le SMS</h3><p>Le message s'écrit tout seul avec votre liste. Il ne reste qu'à l'envoyer.</p></li>
+      <li><span class="num">3</span><h3>Recevez la réponse</h3><p>On vous confirme la commande et on vous donne l'adresse et l'heure du retrait.</p></li>
+      <li><span class="num">4</span><h3>Récupérez</h3><p>Retrait à Auberchicourt, paiement en espèces sur place.</p></li>
+    </ol>
+    <p class="note">Pas de livraison pour le moment. Une question avant de commander&nbsp;? Écrivez simplement au <a href="sms:+33629395435">06 29 39 54 35</a>.</p>
+  </section>
+
+  <!-- FABRICATION -->
+  <section class="atelier" aria-labelledby="t-atelier">
+    <img src="img/bougies-lotus-monoi.webp" alt="Bougies Fleur de lotus et Monoï, avec des fondants en forme de cœurs et de fleurs" width="935" height="1000">
+    <div>
+      <p class="surtitre">L'atelier</p>
+      <h2 id="t-atelier">Fait à la main, en petites quantités</h2>
+      <p>Chaque bougie est coulée à la main à Auberchicourt, dans une cire végétale de soja, avec des parfums venus de Grasse. Les petits décors en cire sont moulés puis posés un à un&nbsp;: deux bougies ne sont jamais tout à fait pareilles.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pied">
+  <div class="pied-in">
+    <div class="pied-marque">
+      <img src="img/logo.png" alt="Cire &amp; Étincelle" width="670" height="385" loading="lazy">
+      <p>Bougies et fondants parfumés, faits main à Auberchicourt.</p>
+    </div>
+    <div class="pied-col">
+      <h2>Découvrir</h2>
+      <a href="#bougies">Les bougies</a>
+      <a href="#fondants">Les fondants</a>
+      <a href="#offres">Les lots</a>
+    </div>
+    <div class="pied-col">
+      <h2>Commander</h2>
+      <a href="#commander">Comment ça marche</a>
+      <button type="button" class="lien" data-ouvrir-panier>Ma commande</button>
+      <span>Retrait à Auberchicourt</span>
+      <span>Paiement en espèces</span>
+    </div>
+    <div class="pied-col">
+      <h2>Contact</h2>
+      <a href="sms:+33629395435">SMS : 06 29 39 54 35</a>
+      <a href="tel:+33629395435">Appeler</a>
+    </div>
+  </div>
+  <div class="pied-bas">
+    <span>© <span data-annee>2026</span> Cire &amp; Étincelle</span>
+    <button type="button" class="lien" data-ouvrir-mentions>Mentions légales</button>
+    <span>Site réalisé par Tim</span>
+  </div>
+</footer>
+
+<!-- Barre du bas (téléphone) -->
+<div class="barre" data-barre hidden>
+  <span><strong data-barre-nb>0 article</strong> · <span data-barre-total>0 €</span></span>
+  <button type="button" class="btn btn-plein" data-ouvrir-panier>Voir</button>
+</div>
+
+<!-- Panier -->
+<dialog class="panier" data-panier aria-labelledby="t-panier">
+  <div class="panier-tete">
+    <h2 id="t-panier" tabindex="-1" autofocus>Ma commande</h2>
+    <button type="button" class="fermer" data-fermer aria-label="Fermer">×</button>
+  </div>
+  <div class="panier-corps" data-panier-corps></div>
+  <div class="panier-pied" data-panier-pied>
+    <div class="total"><span>Total</span><strong data-panier-total>0 €</strong></div>
+    <p class="petit">Retrait à Auberchicourt, paiement en espèces. La commande est confirmée par SMS.</p>
+    <a class="btn btn-plein btn-large" data-sms href="#">Envoyer ma commande par SMS</a>
+    <details class="ordi">
+      <summary>Vous êtes sur un ordinateur ?</summary>
+      <p>Envoyez ce message depuis votre téléphone au <strong>06 29 39 54 35</strong> :</p>
+      <textarea readonly data-sms-texte rows="6"></textarea>
+      <button type="button" class="btn btn-contour" data-copier>Copier le message</button>
+    </details>
+  </div>
+</dialog>
+
+<!-- Mentions légales -->
+<dialog class="panier mentions" data-mentions aria-labelledby="t-mentions">
+  <div class="panier-tete">
+    <h2 id="t-mentions" tabindex="-1" autofocus>Mentions légales</h2>
+    <button type="button" class="fermer" data-fermer aria-label="Fermer">×</button>
+  </div>
+  <div class="panier-corps texte">
+    <h3>Éditrice du site</h3>
+    <p>Emmanuelle Leroy, Cire &amp; Étincelle, Auberchicourt (59).<br>Contact : 06 29 39 54 35.</p>
+    <h3>Hébergement</h3>
+    <p>GitHub Pages, GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+    <h3>Données personnelles</h3>
+    <p>Ce site ne collecte aucune donnée et n'utilise pas de cookies. Votre commande reste dans votre navigateur jusqu'à ce que vous l'envoyiez vous-même par SMS.</p>
+    <h3>Photos</h3>
+    <p>Les produits sont photographiés tels qu'ils sont vendus ; certains décors autour des produits ont été retouchés.</p>
+  </div>
+</dialog>
+
+<div class="toast" data-toast role="status" aria-live="polite"></div>
+
+<script src="js/site.js"></script>
+<script src="js/mouvement.js"></script>
+</body>
+</html>
