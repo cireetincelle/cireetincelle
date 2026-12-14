@@ -79,42 +79,40 @@
 
   <div class="defile" aria-hidden="true"><div class="defile-in" data-defile></div></div>
 
-  <!-- UNE SOIRÉE EN 3D : à quoi servent bougies et fondants, en images -->
-  <section class="histoire" data-histoire aria-label="Une soirée avec Cire &amp; Étincelle">
-    <div class="histoire-scene" data-scene>
+  <!-- UNE SOIRÉE EN 3D : le visiteur allume la bougie, choisit un parfum, dépose un fondant -->
+  <section class="histoire" data-histoire aria-label="Essayez : une soirée avec Cire &amp; Étincelle">
+    <div class="histoire-cadre" data-scene>
       <div class="histoire-vague" data-vague aria-hidden="true"></div>
       <canvas class="histoire-toile" data-toile aria-hidden="true"></canvas>
-      <div class="histoire-textes">
-        <div class="chap" data-chap>
-          <p class="surtitre">Chez vous</p>
-          <h2>Le soir venu&hellip;</h2>
-        </div>
-        <div class="chap" data-chap>
-          <p class="surtitre">Les bougies</p>
-          <h2>Une flamme, et <em>toute la pièce</em> sent bon.</h2>
-          <p class="senteurs" aria-hidden="true"><span data-senteur>Violette</span><span data-senteur>Pivoine</span><span data-senteur>Fleur de coton</span><span data-senteur>Piña colada</span></p>
-        </div>
-        <div class="chap" data-chap>
-          <p class="surtitre">Les fondants</p>
-          <h2>Ou un petit cœur <em>qui fond.</em></h2>
-          <p>Posé dans un brûle-parfum, il parfume la maison environ trois jours.</p>
-        </div>
-        <div class="chap" data-chap>
-          <p class="surtitre">Cire de soja · Parfums de Grasse</p>
-          <h2>À vous de <em>choisir.</em></h2>
-          <div class="boutons">
-            <a class="btn" href="#bougies">Les bougies</a>
-            <a class="btn btn-contour" href="#fondants">Les fondants</a>
-          </div>
-        </div>
+    </div>
+    <div class="histoire-panneau">
+      <div class="etape" data-etape>
+        <p class="surtitre">À essayer</p>
+        <h2>Le soir venu&hellip;</h2>
+        <p class="etape-texte">Une bougie Cire &amp; Étincelle vous attend.</p>
+        <button type="button" class="btn" data-geste="allumer">Allumer la bougie</button>
       </div>
-      <button type="button" class="histoire-passer" data-passer>Passer</button>
-      <div class="histoire-points" aria-hidden="true">
-        <button type="button" tabindex="-1" data-point></button><button type="button" tabindex="-1" data-point></button><button type="button" tabindex="-1" data-point></button><button type="button" tabindex="-1" data-point></button>
+      <div class="etape" data-etape>
+        <p class="surtitre">Les bougies</p>
+        <h2>Une flamme, et <em>toute la pièce</em> sent bon.</h2>
+        <p class="etape-texte">Choisissez un parfum :</p>
+        <div class="senteurs">
+          <button type="button" data-senteur aria-pressed="false">Violette</button><button type="button" data-senteur aria-pressed="false">Pivoine</button><button type="button" data-senteur aria-pressed="false">Fleur de coton</button><button type="button" data-senteur aria-pressed="false">Piña colada</button>
+        </div>
+        <button type="button" class="btn btn-contour" data-geste="fondant">Et un fondant&nbsp;?</button>
+      </div>
+      <div class="etape" data-etape>
+        <p class="surtitre">Les fondants</p>
+        <h2>Ou un petit cœur <em>qui fond.</em></h2>
+        <p class="etape-texte">Posé dans un brûle-parfum, il parfume la maison environ trois jours.</p>
+        <div class="boutons">
+          <a class="btn" href="#bougies">Les bougies</a>
+          <a class="btn btn-contour" href="#fondants">Les fondants</a>
+        </div>
+        <button type="button" class="etape-revoir" data-geste="revoir">Recommencer</button>
       </div>
     </div>
   </section>
-  <div class="histoire-fin" aria-hidden="true"></div>
 
   <!-- BOUGIES -->
   <section class="rayon" id="bougies" aria-labelledby="t-bougies">

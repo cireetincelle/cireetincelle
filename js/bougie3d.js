@@ -1,6 +1,5 @@
-/* Cire & Étincelle : une soirée en 3D, au fil du défilement.
-   1. la bougie éteinte ; 2. elle s'allume et chaque parfum envahit l'écran ;
-   3. un fondant tombe dans le brûle-parfum et fond ; 4. les deux allumés, on choisit. */
+/* Cire & Étincelle : une soirée en 3D, que le visiteur fait lui-même.
+   Allumer la bougie, choisir un parfum, déposer un fondant qui fond. */
 import * as THREE from 'three';
 import { RoomEnvironment } from './lib/RoomEnvironment.js';
 
@@ -8,11 +7,8 @@ export function demarrer(section) {
   var scene3 = section.querySelector('[data-scene]');
   var toile = section.querySelector('[data-toile]');
   var vague = section.querySelector('[data-vague]');
-  var chapitres = Array.prototype.slice.call(section.querySelectorAll('[data-chap]'));
-  var points = Array.prototype.slice.call(section.querySelectorAll('[data-point]'));
+  var etapes = Array.prototype.slice.call(section.querySelectorAll('[data-etape]'));
   var noms = Array.prototype.slice.call(section.querySelectorAll('[data-senteur]'));
-  var N = chapitres.length;
-  var passer = section.querySelector('[data-passer]');
 
   /* Parfums montrés quand la bougie s'allume : couleur vive (fumée) et pastel (écran) */
   var SENTEURS = [
@@ -208,6 +204,7 @@ export function demarrer(section) {
   var large = false;
   function taille() {
     var w = toile.clientWidth, h = toile.clientHeight;
+    if (!w || !h) return;
     large = window.innerWidth >= 900;
     rendu.setSize(w, h, false);
     camera.aspect = w / h;
@@ -217,52 +214,55 @@ export function demarrer(section) {
   window.addEventListener('resize', taille);
   taille();
 
-  var p = 0, actif = -1, senteur = -1;
-  var vise = new THREE.Vector3(), regard = new THREE.Vector3(), proj = new THREE.Vector3();
-
-  function avancement() {
-    var r = section.getBoundingClientRect();
-    var course = section.offsetHeight - window.innerHeight;
-    return course > 0 ? lim(-r.top / course) : 1;
-  }
-
-  function chapitre(i) {
-    if (i === actif) return;
-    var ancien = actif; actif = i;
-    chapitres.forEach(function (c, k) {
-      c.classList.toggle('vu', k === i);
-      c.classList.toggle('parti', k === ancien);
-      c.setAttribute('aria-hidden', k === i ? 'false' : 'true');
+  /* ---------- Les gestes du visiteur ---------- */
+  var etat = { allume: false, senteur: 0, fondant: false };
+  var tFondant = -1, tSenteur = -10;
+  function montre(i) {
+    etapes.forEach(function (e, k) {
+      e.classList.toggle('vu', k === i);
+      e.setAttribute('aria-hidden', k === i ? 'false' : 'true');
     });
-    points.forEach(function (d, k) { d.classList.toggle('vu', k === i); });
-    if (passer) passer.style.visibility = i === N - 1 ? "hidden" : "";
   }
+  function choisir(k) {
+    etat.senteur = k; tSenteur = horloge.getElapsedTime();
+    noms.forEach(function (n, j) { n.classList.toggle('vu', j === k); n.setAttribute('aria-pressed', j === k ? 'true' : 'false'); });
+  }
+  section.addEventListener('click', function (e) {
+    var g = e.target.closest('[data-geste]'), n = e.target.closest('[data-senteur]');
+    if (n) { choisir(noms.indexOf(n)); return; }
+    if (!g) return;
+    var quoi = g.getAttribute('data-geste');
+    var r = scene3.getBoundingClientRect();
+    if (window.innerWidth < 900 && (r.top < 0 || r.top > window.innerHeight * 0.25)) window.scrollTo({ top: r.top + window.scrollY - 8, behavior: 'smooth' });
+    if (quoi === 'allumer') { etat.allume = true; choisir(0); montre(1); }
+    else if (quoi === 'fondant') { etat.fondant = true; tFondant = horloge.getElapsedTime() + 0.8; montre(2); }
+    else if (quoi === 'revoir') { etat.allume = false; etat.fondant = false; tFondant = -1; montre(0); }
+  });
+  noms.forEach(function (n, i) { if (SENTEURS[i]) n.style.setProperty('--c', SENTEURS[i].c); });
 
-  /* La vague de couleur part d'un point de l'écran (la flamme, puis la coupelle) */
-  function vagueDepuis(obj, y, couleurFond, rayon) {
+  /* Le halo de couleur part de la flamme ou de la coupelle */
+  var proj = new THREE.Vector3(), regard = new THREE.Vector3();
+  function vagueDepuis(obj, y, coul, rayon) {
     proj.set(0, y, 0); obj.localToWorld(proj); proj.project(camera);
     vague.style.setProperty('--vx', ((proj.x + 1) / 2 * 100).toFixed(1) + '%');
     vague.style.setProperty('--vy', ((1 - proj.y) / 2 * 100).toFixed(1) + '%');
-    vague.style.setProperty('--vr', (20 + rayon * 40).toFixed(1) + 'vmax');
-    vague.style.setProperty('--vc', couleurFond);
+    vague.style.setProperty('--vr', (14 + rayon * 26).toFixed(1) + 'vmax');
+    vague.style.setProperty('--vc', coul);
   }
 
   var horloge = new THREE.Clock();
-  var vue = false;
+  var vue = false, avant = 0;
+  var f = 0, b = 0, cx = 0.05, dist = 0;
+  var coulFumee = new THREE.Color(SENTEURS[0].c), cible = new THREE.Color();
+  function vers(v, c, dt, vit) { return v + (c - v) * Math.min(1, dt * vit); }
 
   function image() {
     var t = horloge.getElapsedTime();
-    var visee = avancement();
-    var dt = Math.min(0.05, t - (image.t || t)); image.t = t;
-    var pas = (visee - p) * 0.06, maxi = dt / 7;
-    p += Math.max(-maxi * 2, Math.min(maxi, pas));
-    if (Math.abs(visee - p) < 0.0005) p = visee;
-    chapitre(Math.min(N - 1, Math.floor(p * N * 0.9999)));
-
+    var dt = Math.min(0.05, t - avant); avant = t;
     var vacille = 1 + Math.sin(t * 13) * 0.05 + Math.sin(t * 7.3) * 0.04 + Math.sin(t * 23) * 0.02;
 
-    /* 1. La bougie s'allume */
-    var f = doux(rampe(p, 0.2, 0.3));
+    /* La bougie */
+    f = vers(f, etat.allume ? 1 : 0, dt, 2.2);
     flamme.visible = halo.visible = f > 0.01;
     flamme.material.opacity = f;
     flamme.scale.set(0.17 * f, 0.42 * f * vacille, 1);
@@ -271,66 +271,54 @@ export function demarrer(section) {
     feu.intensity = f * 2.4 * vacille;
     feu.position.set(bougie.position.x, 1.6, bougie.position.z + 0.2);
     cireMat.emissiveIntensity = 0.02 + f * 0.09 * vacille;
+    var s = SENTEURS[etat.senteur];
+    coulFumee.lerp(cible.set(s.c), Math.min(1, dt * 3));
+    cireMat.color.set(couleur('#EDE2D2', s.f, 0.5 * f));
+    anime(fumee, t, f, '#' + coulFumee.getHexString(), 1.6, 2.6);
 
-    /* 2. Les parfums envahissent l'écran, un par un */
-    var pp = rampe(p, 0.3, 0.5);
-    var k = Math.min(SENTEURS.length - 1, Math.floor(pp * SENTEURS.length));
-    var dansK = pp * SENTEURS.length - k;
-    var parfumOn = p > 0.28 && p < 0.52;
-    if (parfumOn && k !== senteur) { senteur = k; noms.forEach(function (n, j) { n.classList.toggle('vu', j === k); }); }
-    var s = SENTEURS[k];
-    var forceParfum = doux(rampe(p, 0.27, 0.32)) * (1 - doux(rampe(p, 0.5, 0.56)));
-    anime(fumee, t, forceParfum, s.c, 1.6, 2.6);
-    cireMat.color.set(couleur('#EDE2D2', s.f, 0.5));
-
-    /* 3. Le fondant tombe dans la coupelle et fond */
-    var chute = doux(rampe(p, 0.52, 0.6));
-    var fonte = doux(rampe(p, 0.6, 0.72));
-    var b = doux(rampe(p, 0.5, 0.56));
-    fondant.visible = chute > 0.001 && fonte < 0.999;
+    /* Le brûle-parfum et le fondant */
+    b = vers(b, etat.fondant ? 1 : 0, dt, 2.5);
+    var k = tFondant > 0 ? (t - tFondant) / 3.4 : -1;
+    var chute = doux(rampe(k, 0, 0.28)), fonte = doux(rampe(k, 0.32, 1));
+    fondant.visible = etat.fondant && k > 0 && fonte < 0.999;
     fondant.position.set(0, 1.18 + (1 - chute) * 2.6 - fonte * 0.05, 0);
     fondant.rotation.z = (1 - chute) * 2.2;
     fondant.scale.set(2.6 * (1 + fonte * 0.25), 2.6 * (1 + fonte * 0.25), 2.6 * (1 - fonte * 0.85));
-    fondantMat.opacity = 1 - doux(rampe(p, 0.66, 0.72));
-    flaque.scale.setScalar(Math.max(0.001, doux(rampe(p, 0.6, 0.7)) * 1.05));
-    flaque.visible = fonte > 0.001;
+    fondantMat.opacity = 1 - doux(rampe(k, 0.8, 1));
+    flaque.visible = etat.fondant && fonte > 0.001;
+    flaque.scale.setScalar(Math.max(0.001, doux(rampe(k, 0.32, 0.85)) * 1.05));
     petiteFlamme.visible = petitHalo.visible = b > 0.01;
     petiteFlamme.material.opacity = b; petiteFlamme.scale.set(0.09 * b, 0.2 * b * vacille, 1);
     petitHalo.material.opacity = b * 0.9; petitHalo.scale.set(0.9 * b, 0.9 * b, 1);
     archeMat.color.set(couleur('#2A1D16', '#B9651F', b * 0.55 * vacille));
     feu2.intensity = b * 1.2 * vacille;
     feu2.position.set(brule.position.x, 0.5, brule.position.z + 0.8);
-    var forceFondant = doux(rampe(p, 0.64, 0.7));
-    anime(fumee2, t, forceFondant * (1 - doux(rampe(p, 0.92, 1))) , ROSE.c, 1.2, 2.2);
+    var forceFondant = etat.fondant ? doux(rampe(k, 0.45, 0.9)) : 0;
+    anime(fumee2, t, forceFondant, ROSE.c, 1.2, 2.2);
 
-    /* Cadrage : la bougie, puis le brûle-parfum, puis les deux */
-    var surBrule = doux(rampe(p, 0.5, 0.58)) * (1 - doux(rampe(p, 0.76, 0.86)));
-    var ensemble = doux(rampe(p, 0.76, 0.88));
-    var cx = mix(mix(bougie.position.x, brule.position.x, surBrule), 0.15, ensemble);
-    var dist = large ? mix(11.5, 13, ensemble) : mix(mix(8, 7, surBrule), 10.2, ensemble);
-    vise.set(cx, large ? 0.6 : 0.5, 0);
-    camera.position.set(cx + Math.sin(t * 0.25) * 0.15, large ? 3 : 4.4, dist);
-    regard.set(cx, vise.y, 0);
+    /* Cadrage : la bougie, puis le brûle-parfum le temps qu'il fonde, puis les deux */
+    var surBrule = etat.fondant && k < 1.25;
+    cx = vers(cx, surBrule ? brule.position.x * 0.75 : (etat.fondant ? 0.15 : 0.05), dt, 1.4);
+    var d = large ? (surBrule ? 8.5 : 10) : (surBrule ? 6.8 : 8.4);
+    dist = dist ? vers(dist, d, dt, 1.4) : d;
+    camera.position.set(cx + Math.sin(t * 0.25) * 0.15, large ? 3 : 4, dist);
+    regard.set(cx, large ? 0.6 : 0.5, 0);
     camera.lookAt(regard);
-    monde.rotation.y = mix(-0.15, 0.12, p);
-    monde.position.y = large ? -0.2 : -0.35;
+    monde.rotation.y = -0.1 + Math.sin(t * 0.15) * 0.06;
+    monde.position.y = large ? -0.2 : -0.3;
 
-    /* Fond : crème, puis lumière du soir ; la vague de couleur du parfum par-dessus */
-    var soir = doux(rampe(p, 0.2, 0.32));
-    scene3.style.setProperty('--f1', couleur(CREME[0], SOIR[0], soir));
-    scene3.style.setProperty('--f2', couleur(CREME[1], SOIR[1], soir));
-    if (parfumOn) {
-      vague.style.opacity = forceParfum * 0.9;
-      vagueDepuis(bougie, 2.2, s.c, doux(lim(dansK * 2)));
-    } else if (forceFondant > 0.01 && p < 0.86) {
-      vague.style.opacity = forceFondant * (1 - doux(rampe(p, 0.78, 0.86)));
+    /* Fond : crème, puis lumière du soir ; halo du parfum choisi */
+    scene3.style.setProperty('--f1', couleur(CREME[0], SOIR[0], f));
+    scene3.style.setProperty('--f2', couleur(CREME[1], SOIR[1], f));
+    if (forceFondant > 0.01) {
+      vague.style.opacity = forceFondant * 0.85;
       vagueDepuis(brule, 1.8, ROSE.c, forceFondant);
     } else {
-      vague.style.opacity = 0;
+      vague.style.opacity = f * 0.85;
+      vagueDepuis(bougie, 2.2, '#' + coulFumee.getHexString(), 0.6 + 0.4 * doux(lim((t - tSenteur) / 1.4)));
     }
-    rendu.toneMappingExposure = mix(0.95, 1.05, soir);
-    cle.intensity = mix(1.1, 0.75, soir);
-
+    rendu.toneMappingExposure = mix(0.95, 1.05, f);
+    cle.intensity = mix(1.1, 0.75, f);
     rendu.render(scene, camera);
   }
 
@@ -338,22 +326,10 @@ export function demarrer(section) {
   function tourne() { image(); boucle = vue ? requestAnimationFrame(tourne) : null; }
   new IntersectionObserver(function (es) {
     vue = es[0].isIntersecting;
-    if (vue && !boucle) tourne();
-  }, { rootMargin: '100px 0px' }).observe(section);
+    if (vue) { taille(); if (!boucle) { avant = horloge.getElapsedTime(); tourne(); } }
+  }, { rootMargin: '100px 0px' }).observe(scene3);
 
-  /* Toucher un point = aller à ce moment */
-  points.forEach(function (d, k) {
-    d.addEventListener('click', function () {
-      var course = section.offsetHeight - window.innerHeight;
-      window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY + course * ((k + 0.6) / N), behavior: 'smooth' });
-    });
-  });
-
-  noms.forEach(function (n, i) { if (SENTEURS[i]) n.style.setProperty('--c', SENTEURS[i].c); });
-  if (passer) passer.addEventListener('click', function () {
-    var fin = section.getBoundingClientRect().bottom + window.scrollY - window.innerHeight * 0.15;
-    window.scrollTo({ top: fin, behavior: 'smooth' });
-  });
+  montre(0);
   section.classList.add('pret');
   image();
 }

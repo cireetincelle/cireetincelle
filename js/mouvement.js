@@ -66,14 +66,14 @@
       ouverture.remove();
     };
     /* Le rideau se lève à 1,45 s : le haut de page se joue dessous */
-    photoPrete.then(function () { setTimeout(pret, 1350); });
+    photoPrete.then(function () { setTimeout(pret, 2200); });
     ouverture.addEventListener('animationend', function (e) { if (e.animationName === 'rideau') finir(); });
     /* Un toucher passe l'ouverture */
     ouverture.addEventListener('pointerdown', function () {
       pret();
       ouverture.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-out', fill: 'forwards' }).onfinish = finir;
     });
-    setTimeout(function () { pret(); finir(); }, 4000); /* sécurité */
+    setTimeout(function () { pret(); finir(); }, 5200); /* sécurité */
   } else {
     if (ouverture) ouverture.remove();
     photoPrete.then(function () { requestAnimationFrame(function () { requestAnimationFrame(pret); }); });
