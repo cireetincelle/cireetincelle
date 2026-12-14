@@ -520,3 +520,6 @@ html { scrollbar-gutter: stable; }
 .histoire.sans3d .btn-contour-clair { color: var(--encre); border-color: var(--encre); }
 .histoire.sans3d .chap:first-child p:last-child { display: none; }
 .histoire.sans3d .senteurs span { opacity: 1; }
+/* Après la flamme : la nuit se fond doucement dans le crème de la page */
+.histoire-fin { height: 28vh; background: linear-gradient(#140D0A, #5A3A28 35%, var(--creme)); margin-top: -1px; }
+.histoire.sans3d + .histoire-fin { display: none; }
