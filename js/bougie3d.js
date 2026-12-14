@@ -12,6 +12,7 @@ export function demarrer(section) {
   var points = Array.prototype.slice.call(section.querySelectorAll('[data-point]'));
   var noms = Array.prototype.slice.call(section.querySelectorAll('[data-senteur]'));
   var N = chapitres.length;
+  var passer = section.querySelector('[data-passer]');
 
   /* Parfums montrés quand la bougie s'allume : couleur vive (fumée) et pastel (écran) */
   var SENTEURS = [
@@ -241,8 +242,8 @@ export function demarrer(section) {
     proj.set(0, y, 0); obj.localToWorld(proj); proj.project(camera);
     vague.style.setProperty('--vx', ((proj.x + 1) / 2 * 100).toFixed(1) + '%');
     vague.style.setProperty('--vy', ((1 - proj.y) / 2 * 100).toFixed(1) + '%');
-    vague.style.setProperty('--vr', (rayon * 150).toFixed(1) + 'vmax');
-    vague.style.backgroundColor = couleurFond;
+    vague.style.setProperty('--vr', (20 + rayon * 40).toFixed(1) + 'vmax');
+    vague.style.setProperty('--vc', couleurFond);
   }
 
   var horloge = new THREE.Clock();
@@ -251,7 +252,9 @@ export function demarrer(section) {
   function image() {
     var t = horloge.getElapsedTime();
     var visee = avancement();
-    p += (visee - p) * 0.09;
+    var dt = Math.min(0.05, t - (image.t || t)); image.t = t;
+    var pas = (visee - p) * 0.06, maxi = dt / 7;
+    p += Math.max(-maxi * 2, Math.min(maxi, pas));
     if (Math.abs(visee - p) < 0.0005) p = visee;
     chapitre(Math.min(N - 1, Math.floor(p * N * 0.9999)));
 
@@ -316,12 +319,11 @@ export function demarrer(section) {
     scene3.style.setProperty('--f1', couleur(CREME[0], SOIR[0], soir));
     scene3.style.setProperty('--f2', couleur(CREME[1], SOIR[1], soir));
     if (parfumOn) {
-      vague.style.opacity = forceParfum;
-      scene3.style.setProperty('--f1', k > 0 ? SENTEURS[k - 1].f : couleur(CREME[0], SOIR[0], soir));
-      vagueDepuis(bougie, 1.6, s.f, doux(lim(dansK * 1.6)));
+      vague.style.opacity = forceParfum * 0.9;
+      vagueDepuis(bougie, 2.2, s.c, doux(lim(dansK * 2)));
     } else if (forceFondant > 0.01 && p < 0.86) {
       vague.style.opacity = forceFondant * (1 - doux(rampe(p, 0.78, 0.86)));
-      vagueDepuis(brule, 1.2, ROSE.f, forceFondant);
+      vagueDepuis(brule, 1.8, ROSE.c, forceFondant);
     } else {
       vague.style.opacity = 0;
     }
@@ -346,6 +348,11 @@ export function demarrer(section) {
     });
   });
 
+  noms.forEach(function (n, i) { if (SENTEURS[i]) n.style.setProperty('--c', SENTEURS[i].c); });
+  if (passer) passer.addEventListener('click', function () {
+    var fin = section.getBoundingClientRect().bottom + window.scrollY - window.innerHeight * 0.15;
+    window.scrollTo({ top: fin, behavior: 'smooth' });
+  });
   section.classList.add('pret');
   image();
 }

@@ -88,7 +88,7 @@
       es.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add('vu'); vus.unobserve(en.target); }
       });
-    }, { rootMargin: '0px 0px -10% 0px' });
+    }, { rootMargin: '0px 0px -4% 0px' });
 
     function groupe(liste) {
       liste.forEach(function (el, i) { el.classList.add('revele'); el.style.setProperty('--i', i); vus.observe(el); });
@@ -108,7 +108,7 @@
       es.forEach(function (en) {
         if (en.isIntersecting) { $$('.revele-img', en.target).forEach(function (i) { i.classList.add('vu'); }); parents.unobserve(en.target); }
       });
-    }, { rootMargin: '0px 0px -10% 0px' });
+    }, { rootMargin: '0px 0px -4% 0px' });
     $$('.atelier img, .offre-vedette img').forEach(function (img) { img.classList.add('revele-img'); parents.observe(img.parentNode); });
   }
 
