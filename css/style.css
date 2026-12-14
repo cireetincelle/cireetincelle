@@ -340,11 +340,11 @@ html { scrollbar-gutter: stable; }
 .js .a-entre { opacity: 0; transform: translateY(14px); }
 .js .cadre { clip-path: inset(100% 0 0 0); }
 .js .cadre img { transform: scale(1.18); }
-.pret .a-entre { opacity: 1; transform: none; transition: opacity .6s var(--sortie), transform .6s var(--sortie); }
+.pret .a-entre { opacity: 1; transform: none; transition: opacity .75s var(--sortie), transform .75s var(--sortie); }
 .pret .surtitre.a-entre { transition-delay: .15s; }
-.pret .chapo.a-entre { transition-delay: .45s; }
-.pret .boutons.a-entre { transition-delay: .55s; }
-.pret .cadre { clip-path: inset(0 0 0 0); transition: clip-path .85s var(--glisse); }
+.pret .chapo.a-entre { transition-delay: .6s; }
+.pret .boutons.a-entre { transition-delay: .72s; }
+.pret .cadre { clip-path: inset(0 0 0 0); transition: clip-path 1s var(--glisse); }
 .pret .cadre img { transform: translateY(var(--p, 0px)) scale(1); transition: transform 1.8s var(--sortie); }
 .pret .cadre.pose img { transition: none; }
 
@@ -354,16 +354,16 @@ html { scrollbar-gutter: stable; }
 .js [data-lignes] .m > span { transform: translateY(108%); }
 .pret .accueil [data-lignes] .m > span,
 .vu[data-lignes] .m > span,
-.vu [data-lignes] .m > span { transform: none; transition: transform .7s var(--sortie); transition-delay: calc(var(--l, 0) * 60ms + var(--d0, 0ms)); }
-.accueil [data-lignes] { --d0: 150ms; }
+.vu [data-lignes] .m > span { transform: none; transition: transform .85s var(--sortie); transition-delay: calc(var(--l, 0) * 75ms + var(--d0, 0ms)); }
+.accueil [data-lignes] { --d0: 200ms; }
 
 /* Apparitions en descendant : chaque bloc se pose, les groupes un par un */
 .js .revele { opacity: 0; transform: translateY(24px); }
-.js .revele.vu { opacity: 1; transform: none; transition: opacity .6s var(--sortie), transform .6s var(--sortie); transition-delay: calc(var(--i, 0) * 60ms); }
+.js .revele.vu { opacity: 1; transform: none; transition: opacity .75s var(--sortie), transform .75s var(--sortie); transition-delay: calc(var(--i, 0) * 75ms); }
 .js .revele-photo { clip-path: inset(0 0 100% 0); }
 .js .revele-photo img { transform: scale(1.12); }
-.js .revele-photo.vu { clip-path: inset(0 0 0 0); transition: clip-path .75s var(--glisse); }
-.js .revele-photo.vu img { transform: none; transition: transform 1.1s var(--sortie); }
+.js .revele-photo.vu { clip-path: inset(0 0 0 0); transition: clip-path .95s var(--glisse); }
+.js .revele-photo.vu img { transform: none; transition: transform 1.35s var(--sortie); }
 .revele-photo { overflow: hidden; }
 
 /* --- En-tête qui se cache en descendant et revient en remontant --- */
@@ -473,7 +473,7 @@ html { scrollbar-gutter: stable; }
 
 /* Grandes photos : un rideau qui se lève à l'arrivée */
 .js .revele-img { clip-path: inset(0 0 100% 0); transform: scale(1.06); }
-.js .revele-img.vu { clip-path: inset(0 0 0 0); transform: none; transition: clip-path .75s var(--glisse), transform 1.1s var(--sortie); }
+.js .revele-img.vu { clip-path: inset(0 0 0 0); transform: none; transition: clip-path .95s var(--glisse), transform 1.35s var(--sortie); }
 @media (prefers-reduced-motion: reduce) { .js .revele-img { clip-path: none !important; transform: none !important; } }
 
 /* Téléphone : le message « Ajouté » s'affiche en bas, au-dessus de la barre, pour ne pas cacher « Ma commande » */
@@ -491,19 +491,20 @@ html { scrollbar-gutter: stable; }
   background: radial-gradient(120% 80% at 50% 34%, var(--f1) 0%, var(--f2) 72%);
   color: var(--encre); transition: color .6s ease;
 }
-.histoire-toile { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.histoire-vague { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle var(--vr, 30vmax) at var(--vx, 50%) var(--vy, 40%), color-mix(in srgb, var(--vc, #fff) 55%, transparent) 0%, color-mix(in srgb, var(--vc, #fff) 18%, transparent) 55%, transparent 100%); pointer-events: none; transition: opacity .3s linear; }
+.histoire-scene { --haut: 58%; }
+.histoire-toile { position: absolute; left: 0; top: 0; width: 100%; height: var(--haut); display: block; }
+.histoire-vague { position: absolute; left: 0; top: 0; width: 100%; height: var(--haut); opacity: 0; background: radial-gradient(circle var(--vr, 30vmax) at var(--vx, 50%) var(--vy, 40%), color-mix(in srgb, var(--vc, #fff) 55%, transparent) 0%, color-mix(in srgb, var(--vc, #fff) 18%, transparent) 55%, transparent 100%); pointer-events: none; transition: opacity .3s linear; }
 .chap h2 em { color: #7A4B45; }
 .histoire-scene { color: var(--encre); }
-.histoire-textes { position: absolute; left: var(--bord); right: calc(var(--bord) + 26px); bottom: max(28px, env(safe-area-inset-bottom)); min-height: 34%; }
-.histoire-scene::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 46%; background: linear-gradient(transparent, rgba(251, 248, 243, .82) 45%); pointer-events: none; }
+.histoire-textes { position: absolute; left: 0; right: 0; top: var(--haut); bottom: 0; background: #FBF8F3; border-top: 1px solid var(--ligne); }
+.histoire-textes .chap { left: var(--bord); right: var(--bord); top: 24px; bottom: auto; }
 .histoire-textes, .histoire-points, .histoire-passer { z-index: 1; }
-.histoire-passer { position: absolute; top: calc(var(--tete, 72px) + 14px); right: var(--bord); padding: 8px 16px; border: 1px solid rgba(58, 50, 46, .25); border-radius: 99px; background: rgba(251, 248, 243, .7); color: var(--encre); font: 500 .85rem var(--sans); letter-spacing: .04em; cursor: pointer; }
-.histoire.sans3d .histoire-passer, .histoire.sans3d .histoire-scene::after { display: none; }
+.histoire-passer { position: absolute; top: calc(var(--haut) - 52px); left: var(--bord); padding: 8px 16px; border: 1px solid rgba(58, 50, 46, .25); border-radius: 99px; background: rgba(251, 248, 243, .7); color: var(--encre); font: 500 .85rem var(--sans); letter-spacing: .04em; cursor: pointer; }
+.histoire.sans3d .histoire-passer { display: none; }
 .chap { position: absolute; left: 0; right: 0; bottom: 0; opacity: 0; transform: translateY(20px); pointer-events: none; transition: opacity .45s ease, transform .55s cubic-bezier(.2,.7,.2,1); }
 .chap.vu { opacity: 1; transform: none; pointer-events: auto; transition-delay: .15s; }
 .chap.parti { transform: translateY(-20px); }
-.chap h2 { font-size: clamp(2.4rem, 10.5vw, 4.2rem); margin-bottom: 12px; text-wrap: balance; }
+.chap h2 { font-size: clamp(2rem, 9vw, 3.6rem); margin-bottom: 12px; text-wrap: balance; }
 .chap p:not(.surtitre) { color: inherit; opacity: .9; max-width: 26em; margin-bottom: .6em; }
 .histoire-scene.nuit { color: #F7EDE0; }
 .histoire-scene.nuit .surtitre { color: #E9B989; }
@@ -512,7 +513,7 @@ html { scrollbar-gutter: stable; }
 .senteurs span::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--c, currentColor); transition: transform .4s ease; }
 .senteurs span.vu { opacity: 1; }
 .senteurs span.vu::before { transform: scale(1.5); }
-.histoire-points { position: absolute; right: calc(var(--bord) - 6px); top: 50%; transform: translateY(-50%); display: grid; gap: 4px; }
+.histoire-points { position: absolute; right: 2px; top: calc(var(--haut) / 2); transform: translateY(-50%); display: grid; gap: 4px; }
 .histoire-points button { width: 22px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
 .histoire-points button::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .3; transition: transform .3s ease, opacity .3s ease; }
 .histoire-points button.vu::after { opacity: 1; transform: scale(1.5); }
@@ -520,18 +521,20 @@ html { scrollbar-gutter: stable; }
 .btn-contour-clair { background: transparent; color: #F7EDE0; border-color: rgba(247,237,224,.6); }
 .histoire .boutons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 @media (min-width: 900px) {
-  .histoire-textes { left: max(var(--bord), calc(50% - var(--large) / 2)); right: auto; width: 40%; top: 50%; bottom: auto; transform: translateY(-50%); min-height: 0; }
-  .chap { top: 0; bottom: auto; transform: translateY(calc(-50% + 20px)); }
-  .chap.vu { transform: translateY(-50%); }
-  .chap.parti { transform: translateY(calc(-50% - 20px)); }
-  .histoire-scene { background: radial-gradient(70% 90% at 68% 50%, var(--f1) 0%, var(--f2) 75%); }
-  .histoire-scene::after { top: 0; right: auto; width: 52%; height: auto; background: linear-gradient(90deg, rgba(251, 248, 243, .7), transparent); }
+  .histoire-scene { --haut: 100%; background: radial-gradient(70% 90% at 72% 50%, var(--f1) 0%, var(--f2) 75%); }
+  .histoire-toile, .histoire-vague { left: 42%; width: 58%; }
+  .histoire-textes { top: 0; right: auto; width: 42%; border-top: 0; border-right: 1px solid var(--ligne); }
+  .histoire-textes .chap { left: max(var(--bord), calc(50vw - var(--large) / 2)); right: 40px; top: 50%; transform: translateY(calc(-50% + 20px)); }
+  .histoire-textes .chap.vu { transform: translateY(-50%); }
+  .histoire-textes .chap.parti { transform: translateY(calc(-50% - 20px)); }
+  .histoire-points { top: 50%; }
+  .histoire-passer { left: calc(42% + 24px); top: auto; bottom: 24px; }
 }
 /* Sans 3D ou avec « réduire les animations » : tous les textes, à la suite */
 .histoire.sans3d { height: auto; }
 .histoire.sans3d .histoire-scene { color: var(--encre) !important; position: static; height: auto; padding: 56px var(--bord); background: var(--papier); }
 .histoire.sans3d .histoire-toile, .histoire.sans3d .histoire-points { display: none; }
-.histoire.sans3d .histoire-textes { position: static; transform: none; width: auto; max-width: var(--large); margin: 0 auto; display: grid; gap: 34px; }
+.histoire.sans3d .histoire-textes { position: static; transform: none; width: auto; background: none; border: 0; max-width: var(--large); margin: 0 auto; display: grid; gap: 34px; }
 .histoire.sans3d .chap { position: static; opacity: 1; transform: none; pointer-events: auto; }
 .histoire.sans3d .btn-clair { background: var(--encre); color: var(--papier); border-color: var(--encre); }
 .histoire.sans3d .btn-contour-clair { color: var(--encre); border-color: var(--encre); }
@@ -541,4 +544,4 @@ html { scrollbar-gutter: stable; }
 .histoire-fin { height: 18vh; background: linear-gradient(#DDB892, var(--creme)); margin-top: -1px; }
 .histoire.sans3d + .histoire-fin { display: none; }
 /* Avec la barre « Ma commande » en bas, les textes de l'animation remontent */
-@media (max-width: 899px) { body.avec-barre .histoire-textes { bottom: calc(max(28px, env(safe-area-inset-bottom)) + 76px); } }
+

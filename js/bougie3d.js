@@ -207,11 +207,11 @@ export function demarrer(section) {
   /* ---------- Cadrage ---------- */
   var large = false;
   function taille() {
-    var w = scene3.clientWidth, h = scene3.clientHeight;
-    large = w >= 900;
+    var w = toile.clientWidth, h = toile.clientHeight;
+    large = window.innerWidth >= 900;
     rendu.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.fov = large ? 30 : (w / h < 0.6 ? 46 : 38);
+    camera.fov = large ? 32 : 38;
     camera.updateProjectionMatrix();
   }
   window.addEventListener('resize', taille);
@@ -235,6 +235,7 @@ export function demarrer(section) {
       c.setAttribute('aria-hidden', k === i ? 'false' : 'true');
     });
     points.forEach(function (d, k) { d.classList.toggle('vu', k === i); });
+    if (passer) passer.style.visibility = i === N - 1 ? "hidden" : "";
   }
 
   /* La vague de couleur part d'un point de l'écran (la flamme, puis la coupelle) */
@@ -306,13 +307,13 @@ export function demarrer(section) {
     var surBrule = doux(rampe(p, 0.5, 0.58)) * (1 - doux(rampe(p, 0.76, 0.86)));
     var ensemble = doux(rampe(p, 0.76, 0.88));
     var cx = mix(mix(bougie.position.x, brule.position.x, surBrule), 0.15, ensemble);
-    var dist = large ? mix(11.5, 13, ensemble) : mix(mix(10, 8.6, surBrule), 12.5, ensemble);
-    vise.set(cx, large ? 0.6 : -0.4, 0);
-    camera.position.set(cx + (large ? -3.2 : 0) + Math.sin(t * 0.25) * 0.15, large ? 3 : 4.4, dist);
-    regard.set(cx + (large ? -3.2 : 0), vise.y, 0);
+    var dist = large ? mix(11.5, 13, ensemble) : mix(mix(8, 7, surBrule), 10.2, ensemble);
+    vise.set(cx, large ? 0.6 : 0.5, 0);
+    camera.position.set(cx + Math.sin(t * 0.25) * 0.15, large ? 3 : 4.4, dist);
+    regard.set(cx, vise.y, 0);
     camera.lookAt(regard);
     monde.rotation.y = mix(-0.15, 0.12, p);
-    monde.position.y = large ? -0.2 : 0.55;
+    monde.position.y = large ? -0.2 : -0.35;
 
     /* Fond : crème, puis lumière du soir ; la vague de couleur du parfum par-dessus */
     var soir = doux(rampe(p, 0.2, 0.32));
