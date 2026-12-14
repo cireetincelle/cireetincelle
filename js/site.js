@@ -78,6 +78,14 @@
     garder(); majCompteurs();
     var d = ligne(l);
     toast('Ajouté : ' + l.q + ' ' + d.texte);
+    if (bouton && bouton.classList && bouton.classList.contains('btn') && !calme) {
+      var ok = document.createElement('span');
+      ok.className = 'ajoute-ok';
+      ok.setAttribute('aria-hidden', 'true');
+      ok.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ajouté';
+      bouton.appendChild(ok);
+      setTimeout(function () { ok.classList.add('part'); setTimeout(function () { ok.remove(); }, 350); }, 1500);
+    }
     document.dispatchEvent(new CustomEvent('ce:ajout', { detail: { source: source, bouton: bouton, couleur: l.parfum ? parfum(l.parfum).t : '' } }));
   }
 
@@ -261,9 +269,33 @@
       d.addEventListener('click', function () { if (d.dataset.id !== etat.parfum) { etat.parfum = d.dataset.id; photo(); maj(); } });
     });
 
+    /* Le curseur glisse jusqu'au format choisi ; la photo prend la taille du format */
+    var formats = $('.formats', bloc);
+    var curseur = document.createElement('span');
+    curseur.className = 'format-curseur'; curseur.setAttribute('aria-hidden', 'true');
+    formats.appendChild(curseur);
+    var ECHELLE = type === 'bougie' ? { petit: 0.9, grand: 1 } : { petit: 0.88, moyen: 0.94, grand: 1 };
+    function placer() {
+      var l = $('input[name="' + cle + '-format"]:checked', bloc).closest('.format');
+      curseur.style.transform = 'translate(' + l.offsetLeft + 'px,' + l.offsetTop + 'px)';
+      curseur.style.width = l.offsetWidth + 'px'; curseur.style.height = l.offsetHeight + 'px';
+      fig.style.setProperty('--echelle', ECHELLE[format()]);
+    }
+    window.addEventListener('resize', placer);
+    var dernier = PRIX[type][format()];
+    function rouler(el, texte, monte) {
+      if (calme || el.textContent === texte) { el.textContent = texte; return; }
+      var ancien = el.querySelector('.r-new');
+      el.innerHTML = '<span class="roule' + (monte ? '' : ' bas') + '"><span class="r-old">' + (ancien ? ancien.textContent : el.textContent) + '</span><span class="r-new">' + texte + '</span></span>';
+    }
+    function sauter(el) { el.classList.remove('saute'); void el.offsetWidth; el.classList.add('saute'); }
+
     function maj() {
       $('[data-val]', bloc).textContent = etat.q;
-      $('[data-total]', bloc).textContent = euros(PRIX[type][format()] * etat.q);
+      var tot = PRIX[type][format()] * etat.q;
+      rouler($('[data-total]', bloc), euros(tot), tot >= dernier);
+      dernier = tot;
+      placer();
       $('[data-choisi]', bloc).textContent = '· ' + parfum(etat.parfum).nom;
     }
 
@@ -271,8 +303,8 @@
       if (e.target.name === type + '-parfum') { etat.parfum = e.target.value; photo(); }
       maj();
     });
-    $('[data-plus]', bloc).addEventListener('click', function () { if (etat.q < 50) etat.q++; maj(); });
-    $('[data-moins]', bloc).addEventListener('click', function () { if (etat.q > 1) etat.q--; maj(); });
+    $('[data-plus]', bloc).addEventListener('click', function () { if (etat.q < 50) { etat.q++; maj(); sauter($('[data-val]', bloc)); } });
+    $('[data-moins]', bloc).addEventListener('click', function () { if (etat.q > 1) { etat.q--; maj(); sauter($('[data-val]', bloc)); } });
     $('[data-ajouter]', bloc).addEventListener('click', function () {
       var vue = $('.diapo.active img, .diapo.active .sans-photo', fig);
       ajouter({ type: type, format: format(), parfum: etat.parfum, q: etat.q }, vue, this);
@@ -280,6 +312,7 @@
     });
 
     photo(true); maj();
+    requestAnimationFrame(function () { curseur.classList.add('pret'); });
     piste.scrollLeft = rang(etat.parfum) * pas();
   });
 

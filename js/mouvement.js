@@ -99,7 +99,7 @@
     });
     groupe($$('.atouts li'));
     $$('.choix-panneau').forEach(function (p) { groupe($$(':scope > *', p)); });
-    $$('.choix-photo, .mode-emploi > div, .note, .offre-texte').forEach(function (el) { groupe([el]); });
+    $$('.choix-photo, .mode-emploi > div, .note, .offre-texte, .conseils-grille > div').forEach(function (el) { groupe([el]); });
     groupe($$('.lot'));
     groupe($$('.etapes li'));
     groupe($$('.pied-in > *'));

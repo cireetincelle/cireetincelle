@@ -15,7 +15,9 @@ export function demarrer(section) {
     { c: '#9E86C2', f: '#E7DCF1' },
     { c: '#E28C97', f: '#F6D9DA' },
     { c: '#6FB2B4', f: '#D5EAE8' },
-    { c: '#E2BC45', f: '#F7E7B3' }
+    { c: '#E2BC45', f: '#F7E7B3' },
+    { c: '#7FA3D4', f: '#DCE6F4' },
+    { c: '#B98257', f: '#EEDCCB' }
   ];
   var ROSE = { c: '#D9708E', f: '#F4D3DC' };
   var CREME = ['#FBF8F3', '#E9DFD0'];
@@ -178,12 +180,12 @@ export function demarrer(section) {
     for (var i = 0; i < nb; i++) {
       var s = new THREE.Sprite(new THREE.SpriteMaterial({ map: texFumee, transparent: true, depthWrite: false, opacity: 0 }));
       s.renderOrder = 4;
-      s.userData = { d: i / nb, v: 0.18 + Math.random() * 0.12, a: Math.random() * 6.28, r: 0.4 + Math.random() * 0.6, s: 0.25 + Math.random() * 0.3 };
+      s.userData = { d: i / nb, v: 0.16 + Math.random() * 0.1, a: Math.random() * 6.28, r: 0.4 + Math.random() * 0.6, s: 0.32 + Math.random() * 0.34 };
       l.push(s);
     }
     return l;
   }
-  var fumee = volutes(26), fumee2 = volutes(18);
+  var fumee = volutes(36), fumee2 = volutes(22);
   fumee.forEach(function (s) { bougie.add(s); });
   fumee2.forEach(function (s) { brule.add(s); });
   function anime(liste, t, force, coul, depart, monte) {
@@ -195,8 +197,8 @@ export function demarrer(section) {
       s.position.set(Math.sin(u.a + h * 5) * u.r * h * 1.4, depart + h * monte, Math.cos(u.a + h * 4) * u.r * h * 0.8);
       var k = u.s * (0.4 + h * 2.2);
       s.scale.set(k, k, 1);
-      s.material.color.set(coul);
-      s.material.opacity = force * Math.sin(h * Math.PI) * 0.55;
+      s.material.color.set(coul).offsetHSL(0, 0.08, -0.06);
+      s.material.opacity = force * Math.sin(h * Math.PI) * 0.85;
     });
   }
 
