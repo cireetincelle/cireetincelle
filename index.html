@@ -7,23 +7,21 @@
 <meta name="description" content="Bougies et fondants parfumés faits main à Auberchicourt : cire végétale de soja, parfums de Grasse. Commande par SMS, retrait sur place, paiement en espèces.">
 <meta name="theme-color" content="#F4EFE6">
 <!-- Carte affichée quand on envoie le lien (WhatsApp, SMS, Facebook…). Adresse à changer si le site change d'adresse. -->
-<link rel="canonical" href="https://cireetincelle.github.io/">
+<link rel="canonical" href="https://cireetincelle.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cire &amp; Étincelle">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:url" content="https://cireetincelle.github.io/">
+<meta property="og:url" content="https://cireetincelle.pages.dev/">
 <meta property="og:title" content="Cire &amp; Étincelle · Bougies &amp; fondants faits main">
 <meta property="og:description" content="Bougies et fondants parfumés coulés à la main à Auberchicourt. Choisissez en ligne, commandez par SMS.">
-<meta property="og:image" content="https://cireetincelle.github.io/img/apercu.jpg">
+<meta property="og:image" content="https://cireetincelle.pages.dev/img/apercu.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Deux bougies Violette et des fondants en forme de fleurs et de cœurs, avec le logo Cire &amp; Étincelle">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/icone-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <script type="importmap">{ "imports": { "three": "./js/lib/three.module.min.js" } }</script>
 <script>
@@ -81,43 +79,37 @@
 
   <div class="defile" aria-hidden="true"><div class="defile-in" data-defile></div></div>
 
-  <!-- LA BOUGIE EN 3D, PIÈCE PAR PIÈCE -->
-  <section class="histoire" data-histoire aria-label="Une bougie, pièce par pièce">
+  <!-- UNE SOIRÉE EN 3D : à quoi servent bougies et fondants, en images -->
+  <section class="histoire" data-histoire aria-label="Une soirée avec Cire &amp; Étincelle">
     <div class="histoire-scene" data-scene>
+      <div class="histoire-vague" data-vague aria-hidden="true"></div>
       <canvas class="histoire-toile" data-toile aria-hidden="true"></canvas>
       <div class="histoire-textes">
         <div class="chap" data-chap>
-          <p class="surtitre">Pièce par pièce</p>
-          <h2>Une bougie, faite à la main</h2>
-          <p>Descendez doucement&nbsp;: on vous la démonte.</p>
+          <p class="surtitre">Chez vous</p>
+          <h2>Le soir venu&hellip;</h2>
         </div>
         <div class="chap" data-chap>
-          <p class="surtitre">01 · La cire</p>
-          <h2>Une cire végétale de soja</h2>
-          <p>Elle brûle doucement, et elle est coulée à la main dans chaque pot.</p>
-        </div>
-        <div class="chap" data-chap>
-          <p class="surtitre">02 · Le parfum</p>
-          <h2>Des parfums venus de Grasse</h2>
-          <p>Quinze senteurs choisies dans la capitale du parfum.</p>
+          <p class="surtitre">Les bougies</p>
+          <h2>Une flamme, et <em>toute la pièce</em> sent bon.</h2>
           <p class="senteurs" aria-hidden="true"><span data-senteur>Violette</span><span data-senteur>Pivoine</span><span data-senteur>Fleur de coton</span><span data-senteur>Piña colada</span></p>
         </div>
         <div class="chap" data-chap>
-          <p class="surtitre">03 · Les décors</p>
-          <h2>Posés un à un</h2>
-          <p>Fleurs, cœurs, coquillages&nbsp;: de petites formes en cire, moulées puis posées à la main. Deux bougies ne sont jamais tout à fait pareilles.</p>
+          <p class="surtitre">Les fondants</p>
+          <h2>Ou un petit cœur <em>qui fond.</em></h2>
+          <p>Posé dans un brûle-parfum, il parfume la maison environ trois jours.</p>
         </div>
         <div class="chap" data-chap>
-          <p class="surtitre">04 · L'étincelle</p>
-          <h2>Il ne reste qu'à l'allumer.</h2>
+          <p class="surtitre">Cire de soja · Parfums de Grasse</p>
+          <h2>À vous de <em>choisir.</em></h2>
           <div class="boutons">
-            <a class="btn btn-clair" href="#bougies">Choisir ma bougie</a>
-            <a class="btn btn-contour-clair" href="#fondants">Voir les fondants</a>
+            <a class="btn" href="#bougies">Les bougies</a>
+            <a class="btn btn-contour" href="#fondants">Les fondants</a>
           </div>
         </div>
       </div>
       <div class="histoire-points" aria-hidden="true">
-        <button type="button" tabindex="-1" data-point></button><button type="button" tabindex="-1" data-point></button><button type="button" tabindex="-1" data-point></button><button type="button" tabindex="-1" data-point></button><button type="button" tabindex="-1" data-point></button>
+        <button type="button" tabindex="-1" data-point></button><button type="button" tabindex="-1" data-point></button><button type="button" tabindex="-1" data-point></button><button type="button" tabindex="-1" data-point></button>
       </div>
     </div>
   </section>
@@ -378,7 +370,7 @@
     <h3>Éditrice du site</h3>
     <p>Emmanuelle Leroy, Cire &amp; Étincelle, Auberchicourt (59).<br>Contact : 06 29 39 54 35.</p>
     <h3>Hébergement</h3>
-    <p>GitHub Pages, GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+    <p>Cloudflare Pages, Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis.</p>
     <h3>Données personnelles</h3>
     <p>Ce site ne collecte aucune donnée et n'utilise pas de cookies. Votre commande reste dans votre navigateur jusqu'à ce que vous l'envoyiez vous-même par SMS.</p>
     <h3>Photos</h3>

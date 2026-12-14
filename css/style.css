@@ -1,3 +1,7 @@
+@font-face { font-family: 'Instrument Serif'; src: url(../fonts/instrument-serif.woff2) format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Instrument Serif'; src: url(../fonts/instrument-serif-italique.woff2) format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Cormorant Garamond'; src: url(../fonts/cormorant-italique.woff2) format('woff2'); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Jost'; src: url(../fonts/jost.woff2) format('woff2'); font-weight: 300 600; font-style: normal; font-display: swap; }
 /* Cire & Étincelle */
 :root {
   --creme: #F4EFE6;
@@ -7,7 +11,8 @@
   --doux: #7A6D64;
   --ligne: #DDD2C3;
   --accent: #8E5B55;
-  --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --plume: 'Cormorant Garamond', Georgia, serif;
   --sans: 'Jost', 'Segoe UI', system-ui, sans-serif;
   --bord: min(5vw, 32px);
   --large: 1120px;
@@ -25,10 +30,11 @@ body {
 body.avec-barre { padding-bottom: 76px; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
-h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.12; margin: 0; letter-spacing: -.005em; }
-h1 { font-size: clamp(2.3rem, 7vw, 3.9rem); }
-h2 { font-size: clamp(2rem, 5.5vw, 2.9rem); }
-h3 { font-size: 1.6rem; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.06; margin: 0; letter-spacing: -.01em; font-synthesis: none; }
+h1 em, h2 em, h1 i, h2 i { font-family: var(--plume); font-weight: 500; letter-spacing: 0; }
+h1 { font-size: clamp(2.6rem, 8vw, 4.4rem); }
+h2 { font-size: clamp(2.25rem, 6.2vw, 3.3rem); }
+h3 { font-size: 1.75rem; }
 p { margin: 0 0 1em; }
 fieldset { border: 0; margin: 0 0 26px; padding: 0; min-width: 0; }
 legend { font: 500 .78rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--doux); margin-bottom: 12px; padding: 0; }
@@ -36,7 +42,7 @@ legend { font: 500 .78rem/1 var(--sans); letter-spacing: .14em; text-transform: 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .surtitre { font: 500 .78rem/1.3 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
-.prix { font-family: var(--serif); font-weight: 600; font-size: 1.25rem; font-variant-numeric: lining-nums; }
+.prix { font-family: var(--serif); font-weight: 400; font-size: 1.45rem; font-variant-numeric: lining-nums; }
 .prix-grand { font-size: 2rem; margin: 6px 0 14px; }
 
 /* Boutons */
@@ -100,7 +106,7 @@ legend { font: 500 .78rem/1 var(--sans); letter-spacing: .14em; text-transform: 
 /* Bande des parfums qui défile */
 .defile { overflow: hidden; border-top: 1px solid var(--ligne); border-bottom: 1px solid var(--ligne); padding: 14px 0; background: var(--papier); }
 .defile-in { display: flex; width: max-content; animation: defile 60s linear infinite; }
-.defile span { font-family: var(--serif); font-style: italic; font-size: 1.35rem; white-space: nowrap; padding: 0 18px; display: inline-flex; align-items: center; gap: 36px; color: var(--encre); }
+.defile span { font-family: var(--plume); font-style: italic; font-size: 1.35rem; white-space: nowrap; padding: 0 18px; display: inline-flex; align-items: center; gap: 36px; color: var(--encre); }
 .defile span::after { content: ''; width: 9px; height: 9px; background: #C9A27A; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
 @keyframes defile { to { transform: translateX(-50%); } }
 
@@ -124,7 +130,7 @@ legend { font: 500 .78rem/1 var(--sans); letter-spacing: .14em; text-transform: 
   display: grid; place-content: center; text-align: center; gap: 8px;
   background: radial-gradient(circle at 50% 42%, var(--t) 0 26%, transparent 27%), var(--sable);
 }
-.sans-photo span { font-family: var(--serif); font-style: italic; font-size: 2rem; margin-top: 46%; }
+.sans-photo span { font-family: var(--plume); font-style: italic; font-size: 2rem; margin-top: 46%; }
 .sans-photo small { color: var(--doux); font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; }
 
 /* Formats */
@@ -271,10 +277,10 @@ legend { font: 500 .78rem/1 var(--sans); letter-spacing: .14em; text-transform: 
 .art-nom { grid-area: nom; font-weight: 500; line-height: 1.35; }
 .art-nom span { display: block; font-weight: 400; font-size: .85rem; color: var(--doux); }
 .art .qte { grid-area: qte; justify-self: start; }
-.art-prix { grid-area: prix; font-family: var(--serif); font-size: 1.2rem; font-weight: 600; }
+.art-prix { grid-area: prix; font-family: var(--serif); font-size: 1.35rem; font-weight: 400; }
 .vider { color: var(--doux); font-size: .88rem; margin: 14px 0 8px; }
 .total { display: flex; justify-content: space-between; align-items: baseline; font-size: 1.1rem; }
-.total strong { font-family: var(--serif); font-size: 1.8rem; font-weight: 600; }
+.total strong { font-family: var(--serif); font-size: 2rem; font-weight: 400; }
 .petit { color: var(--doux); font-size: .88rem; margin: 4px 0 14px; }
 .ordi { margin-top: 14px; font-size: .92rem; }
 .ordi summary { cursor: pointer; color: var(--doux); }
@@ -414,7 +420,7 @@ html { scrollbar-gutter: stable; }
 .diapo:not(.active) { opacity: .5; transform: scale(.95); }
 .diapo img, .diapo .sans-photo { width: 100%; aspect-ratio: 3 / 3.4; object-fit: cover; border-radius: 4px; background: var(--sable); }
 .legende { display: flex; align-items: center; gap: 12px; margin-top: 14px; min-height: 44px; }
-.legende-nom { font-family: var(--serif); font-style: italic; font-size: 1.35rem; line-height: 1.2; flex: 1; min-width: 0; }
+.legende-nom { font-family: var(--plume); font-style: italic; font-size: 1.35rem; line-height: 1.2; flex: 1; min-width: 0; }
 .legende-nom span { display: block; font-family: var(--sans); font-style: normal; font-size: .82rem; color: var(--doux); }
 .legende-nom.change { animation: nom-change .5s var(--sortie); }
 @keyframes nom-change { from { opacity: 0; transform: translateY(8px); } }
@@ -478,22 +484,24 @@ html { scrollbar-gutter: stable; }
 /* La bougie en 3D, pièce par pièce (défilement épinglé) */
 @property --f1 { syntax: '<color>'; inherits: true; initial-value: #FBF8F3; }
 @property --f2 { syntax: '<color>'; inherits: true; initial-value: #E9DFD0; }
-.histoire { position: relative; height: 480vh; background: var(--creme); }
+.histoire { position: relative; height: 420vh; background: var(--creme); }
 .histoire-scene {
   position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
   background: radial-gradient(120% 80% at 50% 34%, var(--f1) 0%, var(--f2) 72%);
   color: var(--encre); transition: color .6s ease;
 }
 .histoire-toile { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.histoire-vague { position: absolute; inset: 0; opacity: 0; clip-path: circle(var(--vr, 0) at var(--vx, 50%) var(--vy, 40%)); pointer-events: none; }
+.chap h2 em { color: var(--accent); }
 .histoire-textes { position: absolute; left: var(--bord); right: calc(var(--bord) + 26px); bottom: max(28px, env(safe-area-inset-bottom)); min-height: 34%; }
 .chap { position: absolute; left: 0; right: 0; bottom: 0; opacity: 0; transform: translateY(20px); pointer-events: none; transition: opacity .45s ease, transform .55s cubic-bezier(.2,.7,.2,1); }
 .chap.vu { opacity: 1; transform: none; pointer-events: auto; transition-delay: .15s; }
 .chap.parti { transform: translateY(-20px); }
-.chap h2 { font-size: clamp(2rem, 8.5vw, 3.6rem); margin-bottom: 12px; text-wrap: balance; }
+.chap h2 { font-size: clamp(2.4rem, 10.5vw, 4.2rem); margin-bottom: 12px; text-wrap: balance; }
 .chap p:not(.surtitre) { color: inherit; opacity: .78; max-width: 26em; margin-bottom: .6em; }
 .histoire-scene.nuit { color: #F7EDE0; }
 .histoire-scene.nuit .surtitre { color: #E9B989; }
-.senteurs { display: flex; flex-wrap: wrap; gap: 6px 14px; font-family: var(--serif); font-style: italic; font-size: 1.25rem; opacity: 1 !important; }
+.senteurs { display: flex; flex-wrap: wrap; gap: 6px 14px; font-family: var(--plume); font-style: italic; font-size: 1.25rem; opacity: 1 !important; }
 .senteurs span { opacity: .35; transition: opacity .4s ease; }
 .senteurs span.vu { opacity: 1; }
 .histoire-points { position: absolute; right: calc(var(--bord) - 6px); top: 50%; transform: translateY(-50%); display: grid; gap: 4px; }
@@ -521,5 +529,7 @@ html { scrollbar-gutter: stable; }
 .histoire.sans3d .chap:first-child p:last-child { display: none; }
 .histoire.sans3d .senteurs span { opacity: 1; }
 /* Après la flamme : la nuit se fond doucement dans le crème de la page */
-.histoire-fin { height: 28vh; background: linear-gradient(#140D0A, #5A3A28 35%, var(--creme)); margin-top: -1px; }
+.histoire-fin { height: 18vh; background: linear-gradient(#DDB892, var(--creme)); margin-top: -1px; }
 .histoire.sans3d + .histoire-fin { display: none; }
+/* Avec la barre « Ma commande » en bas, les textes de l'animation remontent */
+@media (max-width: 899px) { body.avec-barre .histoire-textes { bottom: calc(max(28px, env(safe-area-inset-bottom)) + 76px); } }
