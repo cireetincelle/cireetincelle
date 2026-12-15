@@ -400,7 +400,11 @@
         <a class="btn btn-plein btn-large" data-sms href="#">Ouvrir mes SMS</a>
         <details class="ordi">
           <summary>Vous êtes sur un ordinateur ?</summary>
-          <p>Envoyez ce message depuis votre téléphone au <strong>06 29 39 54 35</strong> :</p>
+          <div class="qr-bloc" data-qr-bloc hidden>
+            <div class="qr" data-qr></div>
+            <p><strong>Le plus simple :</strong> visez ce code avec l'appareil photo de votre téléphone. Le SMS s'ouvre avec votre commande déjà écrite, il ne reste qu'à l'envoyer.</p>
+          </div>
+          <p data-qr-sinon>Envoyez ce message depuis votre téléphone au <strong>06 29 39 54 35</strong> :</p>
           <textarea readonly data-sms-texte rows="6"></textarea>
           <button type="button" class="btn btn-contour" data-copier>Copier le message</button>
         </details>
@@ -442,6 +446,7 @@
 
 <div class="toast" data-toast role="status" aria-live="polite"></div>
 
+<script src="js/qr.js"></script>
 <script src="js/site.js"></script>
 <script src="js/mouvement.js"></script>
 <script type="module">

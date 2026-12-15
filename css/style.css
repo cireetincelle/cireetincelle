@@ -631,3 +631,11 @@ p, li { text-wrap: pretty; }
 .panier-pied .btn-large + .btn-large { margin-top: 10px; }
 .panier-pied .btn-large { width: 100%; }
 @media (prefers-reduced-motion: reduce) { .panier-corps.cascade .art, .bulle, .merci-dessin *, .vide path { animation: none !important; } }
+
+/* QR code sur ordinateur (le téléphone le vise pour ouvrir le SMS déjà écrit) */
+.qr-bloc { display: flex; gap: 16px; align-items: center; margin: 10px 0 14px; padding: 12px; border: 1px solid var(--ligne); border-radius: 8px; background: #fff; }
+.qr-bloc[hidden] { display: none; }
+.qr { flex: none; width: 210px; height: 210px; }
+.qr svg { display: block; width: 100%; height: 100%; }
+.qr-bloc p { margin: 0; font-size: .9rem; line-height: 1.5; }
+@media (max-width: 420px) { .qr-bloc { flex-direction: column; text-align: center; } }

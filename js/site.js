@@ -165,6 +165,20 @@
     $('[data-sms]').href = 'sms:' + TEL + '?&body=' + encodeURIComponent(t);
     $('[data-sms-texte]').value = t;
     $('[data-bulle]').textContent = t;
+    majQr(t);
+  }
+
+  /* Sur un ordinateur : QR code à viser avec le téléphone, qui ouvre le SMS déjà écrit.
+     Commande trop longue = code trop fin pour l'appareil photo : on garde « Copier le message » seul. */
+  var surOrdi = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  function majQr(t) {
+    var bloc = $('[data-qr-bloc]');
+    if (!bloc || !surOrdi || !window.QR) return;
+    var dessin = '';
+    try { dessin = QR.svg('SMSTO:' + TEL + ':' + t, 73); } catch (e) { dessin = ''; }
+    $('[data-qr]').innerHTML = dessin;
+    bloc.hidden = !dessin;
+    $('[data-qr-sinon]').innerHTML = (dessin ? 'Ou envoyez ce message' : 'Envoyez ce message') + ' depuis votre téléphone au <strong>06 29 39 54 35</strong>&nbsp;:';
   }
 
   /* Change de vue dans la fenêtre : la nouvelle glisse depuis le côté */
