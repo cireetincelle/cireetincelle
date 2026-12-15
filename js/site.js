@@ -88,6 +88,19 @@
   function total() { return commande.reduce(function (s, l) { return s + ligne(l).total; }, 0); }
   function nbArticles() { return commande.reduce(function (s, l) { return s + l.q; }, 0); }
 
+  /* Une commande gardée d'une ancienne version du site (article retiré, chiffre abîmé)
+     ne doit jamais bloquer la page : on ne garde que les lignes encore valables */
+  commande = (Array.isArray(commande) ? commande : []).filter(function (l) {
+    try {
+      if (!l || typeof l !== 'object') return false;
+      l.q = Math.min(99, Math.max(1, Math.round(Number(l.q)) || 1));
+      if (l.parfum && !parfum(l.parfum)) return false;
+      var d = ligne(l);
+      return typeof d.texte === 'string' && isFinite(d.total);
+    } catch (e) { return false; }
+  });
+  garder();
+
   /* « source » = l'image ou le bouton d'où part l'article (pour l'animation vers le panier) */
   function ajouter(l, source, bouton) {
     var meme = commande.filter(function (c) {
