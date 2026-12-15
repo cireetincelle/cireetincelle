@@ -68,7 +68,7 @@
     <div class="accueil-texte">
       <p class="surtitre a-entre">Bougies &amp; fondants parfumés</p>
       <!-- Phrase d'accueil écrite par Timéo -->
-      <h1 data-lignes>Cire de soja, parfums de Grasse, et tout est fait main&nbsp;: pour une délicieuse odeur dans toute la maison.</h1>
+      <h1 data-lignes>Pour une délicieuse odeur dans toute la maison.</h1>
       <p class="chapo a-entre">Bougies et fondants coulés à la main à Auberchicourt. Vous choisissez ici, vous commandez par SMS, vous récupérez sur place.</p>
       <div class="boutons a-entre">
         <a class="btn" href="#bougies">Voir les bougies</a>
@@ -95,15 +95,13 @@
         <p class="surtitre">Les bougies</p>
         <h2>Une flamme, et <em>toute la pièce</em> sent bon.</h2>
         <p class="etape-texte">Choisissez un parfum :</p>
-        <div class="senteurs">
-          <button type="button" data-senteur aria-pressed="false">Violette</button><button type="button" data-senteur aria-pressed="false">Pivoine</button><button type="button" data-senteur aria-pressed="false">Fleur de coton</button><button type="button" data-senteur aria-pressed="false">Piña colada</button><button type="button" data-senteur aria-pressed="false">Linge frais</button><button type="button" data-senteur aria-pressed="false">Patchouli</button>
-        </div>
+        <div class="senteurs" data-senteurs></div>
         <button type="button" class="btn btn-contour" data-geste="fondant">Et un fondant&nbsp;?</button>
       </div>
       <div class="etape" data-etape>
         <p class="surtitre">Les fondants</p>
         <h2>Ou un petit cœur <em>qui fond.</em></h2>
-        <p class="etape-texte">Posé dans un brûle-parfum, il parfume la maison environ trois jours.</p>
+        <p class="etape-texte">Posé dans un brûle&#8209;parfum, il parfume la maison environ trois jours.</p>
         <div class="boutons">
           <a class="btn" href="#bougies">Les bougies</a>
           <a class="btn btn-contour" href="#fondants">Les fondants</a>
@@ -165,7 +163,7 @@
     <div class="rayon-tete">
       <p class="surtitre">À faire fondre</p>
       <h2 id="t-fondants">Les fondants</h2>
-      <p>Des petites formes en cire parfumée, sans mèche, à poser dans un brûle-parfum. Trois tailles, quinze parfums.</p>
+      <p>Des petites formes en cire parfumée, sans mèche, à poser dans un brûle&#8209;parfum. Trois tailles, quinze parfums.</p>
     </div>
 
     <div class="choix" data-produit="fondant">
@@ -215,11 +213,11 @@
     <div class="mode-emploi">
       <div>
         <h3>Comment ça marche, un fondant&nbsp;?</h3>
-        <p>Posez un fondant dans la coupelle d'un brûle-parfum et allumez une bougie chauffe-plat en dessous. La cire fond doucement et le parfum se diffuse dans la pièce, sans flamme sur la cire.</p>
+        <p>Posez un fondant dans la coupelle d'un brûle&#8209;parfum et allumez une bougie chauffe&#8209;plat en dessous. La cire fond doucement et le parfum se diffuse dans la pièce, sans flamme sur la cire.</p>
         <p class="repere"><strong>Environ 3 jours de parfum</strong> par fondant, à raison de 8 heures par jour.</p>
       </div>
       <div class="bruleur">
-        <p class="bruleur-nom">Pas de brûle-parfum&nbsp;?</p>
+        <p class="bruleur-nom">Pas de brûle&#8209;parfum&nbsp;?</p>
         <p>Le brûleur en céramique, prêt à l'emploi.</p>
         <p class="prix prix-grand">3 €</p>
         <button type="button" class="btn btn-contour" data-ajout-direct="bruleur">Ajouter le brûleur</button>
@@ -235,7 +233,7 @@
     </div>
 
     <article class="offre-vedette">
-      <img src="img/fondant-etreinte-poudree.webp" alt="Fondants en forme de roses, d'arbres de vie, de nuages et de cœurs" width="750" height="1000">
+      <img src="img/fondant-etreinte-poudree.webp" alt="Fondants en forme de roses, d'arbres de vie, de nuages et de cœurs" width="750" height="1000" loading="lazy" decoding="async">
       <div class="offre-texte">
         <p class="surtitre">Le plus simple pour commencer</p>
         <h3>Le Pack Découverte</h3>
@@ -307,10 +305,10 @@
       <div>
         <h3>Pour votre sécurité</h3>
         <ul>
-          <li>Ne laissez jamais une bougie ou un brûle-parfum allumé sans surveillance.</li>
+          <li>Ne laissez jamais une bougie ou un brûle&#8209;parfum allumé sans surveillance.</li>
           <li>Hors de portée des enfants et des animaux.</li>
           <li>Sur une surface stable, loin des rideaux et des courants d'air.</li>
-          <li>Ne déplacez pas le brûle-parfum tant que la cire est chaude.</li>
+          <li>Ne déplacez pas le brûle&#8209;parfum tant que la cire est chaude.</li>
         </ul>
       </div>
     </div>
@@ -318,7 +316,7 @@
 
   <!-- FABRICATION -->
   <section class="atelier" aria-labelledby="t-atelier">
-    <img src="img/bougies-lotus-monoi.webp" alt="Bougies Fleur de lotus et Monoï, avec des fondants en forme de cœurs et de fleurs" width="935" height="1000">
+    <img src="img/bougies-lotus-monoi.webp" alt="Bougies Fleur de lotus et Monoï, avec des fondants en forme de cœurs et de fleurs" width="935" height="1000" loading="lazy" decoding="async">
     <div>
       <p class="surtitre">L'atelier</p>
       <h2 id="t-atelier">Fait à la main, en petites quantités</h2>
@@ -372,17 +370,53 @@
     <h2 id="t-panier" tabindex="-1" autofocus>Ma commande</h2>
     <button type="button" class="fermer" data-fermer aria-label="Fermer">×</button>
   </div>
-  <div class="panier-corps" data-panier-corps></div>
-  <div class="panier-pied" data-panier-pied>
-    <div class="total"><span>Total</span><strong data-panier-total>0 €</strong></div>
-    <p class="petit">Retrait à Auberchicourt, paiement en espèces. La commande est confirmée par SMS.</p>
-    <a class="btn btn-plein btn-large" data-sms href="#">Envoyer ma commande par SMS</a>
-    <details class="ordi">
-      <summary>Vous êtes sur un ordinateur ?</summary>
-      <p>Envoyez ce message depuis votre téléphone au <strong>06 29 39 54 35</strong> :</p>
-      <textarea readonly data-sms-texte rows="6"></textarea>
-      <button type="button" class="btn btn-contour" data-copier>Copier le message</button>
-    </details>
+  <div class="panier-vues" data-vues>
+    <!-- Vue 1 : la liste -->
+    <div class="panier-vue" data-vue="liste">
+      <div class="panier-corps" data-panier-corps></div>
+      <div class="panier-pied" data-panier-pied>
+        <div class="total"><span>Total</span><strong data-panier-total>0 €</strong></div>
+        <p class="petit">Retrait à Auberchicourt, paiement en espèces. La commande est confirmée par SMS.</p>
+        <button type="button" class="btn btn-plein btn-large" data-vers-envoi>Préparer mon SMS</button>
+      </div>
+    </div>
+    <!-- Vue 2 : le message, relu avant d'ouvrir les SMS -->
+    <div class="panier-vue" data-vue="envoi" hidden>
+      <div class="panier-corps envoi">
+        <button type="button" class="lien retour" data-vers-liste>&larr; Modifier ma commande</button>
+        <label class="champ"><span class="champ-nom">Votre prénom</span>
+          <input type="text" data-prenom autocomplete="given-name" maxlength="40" placeholder="Pour savoir qui commande">
+        </label>
+        <label class="champ"><span class="champ-nom">Une précision&nbsp;? <small>(facultatif)</small></span>
+          <textarea data-precision rows="2" maxlength="300" placeholder="Parfums des lots, jour où vous pouvez passer&hellip;"></textarea>
+        </label>
+        <p class="bulle-titre">Votre message</p>
+        <div class="bulle" data-bulle></div>
+        <p class="petit">Votre application Messages va s'ouvrir avec ce texte, adressé au 06&nbsp;29&nbsp;39&nbsp;54&nbsp;35. Il ne restera qu'à appuyer sur <strong>Envoyer</strong>.</p>
+      </div>
+      <div class="panier-pied">
+        <a class="btn btn-plein btn-large" data-sms href="#">Ouvrir mes SMS</a>
+        <details class="ordi">
+          <summary>Vous êtes sur un ordinateur ?</summary>
+          <p>Envoyez ce message depuis votre téléphone au <strong>06 29 39 54 35</strong> :</p>
+          <textarea readonly data-sms-texte rows="6"></textarea>
+          <button type="button" class="btn btn-contour" data-copier>Copier le message</button>
+        </details>
+      </div>
+    </div>
+    <!-- Vue 3 : après l'ouverture des SMS -->
+    <div class="panier-vue" data-vue="merci" hidden>
+      <div class="panier-corps merci">
+        <svg class="merci-dessin" viewBox="0 0 64 64" aria-hidden="true"><path class="m-pot" pathLength="1" d="M20 26V54Q20 58 24 58H40Q44 58 44 54V26M18.5 26H45.5"/><path class="m-meche" d="M32 34V29"/><path class="m-flamme" d="M32 20C35 24 35 28 32 29C29 28 29 24 32 20Z"/></svg>
+        <h3>Il ne reste qu'à envoyer&nbsp;!</h3>
+        <p>Vérifiez que le message est bien parti depuis Messages. Vous recevrez une réponse avec l'adresse et l'heure du retrait.</p>
+        <p class="petit">Le message ne s'est pas ouvert&nbsp;? <button type="button" class="lien" data-vers-envoi>Revenir au message</button></p>
+      </div>
+      <div class="panier-pied">
+        <button type="button" class="btn btn-plein btn-large" data-fini>C'est envoyé, vider ma commande</button>
+        <button type="button" class="btn btn-contour btn-large" data-fermer>Garder ma commande</button>
+      </div>
+    </div>
   </div>
 </dialog>
 
@@ -413,13 +447,21 @@
   var s = document.querySelector('[data-histoire]');
   var ok = (function () { try { var c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
   var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (s && ok && !calme) {
-    var lance = false;
-    new IntersectionObserver(function (es, o) {
-      if (!es[0].isIntersecting || lance) return;
-      lance = true; o.disconnect();
-      import('./js/bougie3d.js').then(function (m) { m.demarrer(s); }).catch(function () { s.classList.add('sans3d'); });
-    }, { rootMargin: '1200px 0px' }).observe(s);
+  /* Connexion lente ou « économie de données » : on garde les textes, sans la 3D */
+  var co = navigator.connection || {};
+  var lent = co.saveData || /(^|-)2g/.test(co.effectiveType || '');
+  if (s && ok && !calme && !lent) {
+    /* La 3D (la plus lourde) attend que la page soit chargée, puis que l'on approche de sa partie */
+    var guetter = function () {
+      var lance = false;
+      new IntersectionObserver(function (es, o) {
+        if (!es[0].isIntersecting || lance) return;
+        lance = true; o.disconnect();
+        import('./js/bougie3d.js').then(function (m) { m.demarrer(s); }).catch(function () { s.classList.add('sans3d'); });
+      }, { rootMargin: '600px 0px' }).observe(s);
+    };
+    if (document.readyState === 'complete') guetter();
+    else window.addEventListener('load', function () { setTimeout(guetter, 200); }, { once: true });
   } else if (s) s.classList.add('sans3d');
 </script>
 </body>

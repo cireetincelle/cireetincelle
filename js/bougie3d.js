@@ -11,14 +11,19 @@ export function demarrer(section) {
   var noms = Array.prototype.slice.call(section.querySelectorAll('[data-senteur]'));
 
   /* Parfums montrés quand la bougie s'allume : couleur vive (fumée) et pastel (écran) */
+  /* Les 12 parfums des bougies ; ceux qui se ressemblent partagent la même couleur de fumée */
+  var VIOLET = '#9E86C2', ROSEC = '#E28C97', BLEU = '#7FA3D4', JAUNE = '#E2BC45', BEIGE = '#C9A27A';
   var SENTEURS = [
-    { c: '#9E86C2', f: '#E7DCF1' },
-    { c: '#E28C97', f: '#F6D9DA' },
-    { c: '#6FB2B4', f: '#D5EAE8' },
-    { c: '#E2BC45', f: '#F7E7B3' },
-    { c: '#7FA3D4', f: '#DCE6F4' },
-    { c: '#B98257', f: '#EEDCCB' }
+    { n: 'Violette', c: VIOLET }, { n: 'Lila', c: VIOLET },
+    { n: 'Pivoine', c: ROSEC }, { n: 'Fleur de lotus', c: ROSEC }, { n: 'Fleur de sakura', c: ROSEC },
+    { n: 'Fleur de coton', c: '#6FB2B4' }, { n: 'Linge frais', c: BLEU },
+    { n: 'Piña colada', c: JAUNE }, { n: 'Ylang Musc', c: JAUNE },
+    { n: 'Monoï', c: BEIGE }, { n: 'Vanille', c: BEIGE }, { n: 'Patchouli', c: '#B98257' }
   ];
+  SENTEURS.forEach(function (s) { s.f = '#' + new THREE.Color(s.c).lerp(new THREE.Color('#FFFFFF'), 0.75).getHexString(); });
+  var boite = section.querySelector('[data-senteurs]');
+  if (boite) boite.innerHTML = SENTEURS.map(function (s) { return '<button type="button" data-senteur aria-pressed="false">' + s.n + '</button>'; }).join('');
+  noms = Array.prototype.slice.call(section.querySelectorAll('[data-senteur]'));
   var ROSE = { c: '#D9708E', f: '#F4D3DC' };
   var CREME = ['#FBF8F3', '#E9DFD0'];
   var SOIR = ['#F8E6CC', '#DDB892'];
@@ -197,7 +202,7 @@ export function demarrer(section) {
       s.position.set(Math.sin(u.a + h * 5) * u.r * h * 1.4, depart + h * monte, Math.cos(u.a + h * 4) * u.r * h * 0.8);
       var k = u.s * (0.4 + h * 2.2);
       s.scale.set(k, k, 1);
-      s.material.color.set(coul).offsetHSL(0, 0.08, -0.06);
+      s.material.color.set(coul).offsetHSL(0, 0.12, -0.1);
       s.material.opacity = force * Math.sin(h * Math.PI) * 0.85;
     });
   }

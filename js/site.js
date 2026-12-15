@@ -44,6 +44,25 @@
     'lot-grands': { nom: ['lot de 3 grands 3D', 'lots de 3 grands 3D'], prix: 6.5 }
   };
 
+  /* Dessins des formats (64 × 64, posés sur la même ligne de sol) : contour, cire qui monte, flamme */
+  var pot = function (x1, x2, haut) {
+    var h = 58 - haut;
+    return '<path class="d-cire" d="M' + (x1 + 2) + ' ' + (h + 8) + 'H' + (x2 - 2) + 'V' + 55 + 'Q' + (x2 - 2) + ' 56 ' + (x2 - 4) + ' 56H' + (x1 + 4) + 'Q' + (x1 + 2) + ' 56 ' + (x1 + 2) + ' 55Z"/>' +
+      '<path class="d-trait" pathLength="1" d="M' + x1 + ' ' + h + 'V54Q' + x1 + ' 58 ' + (x1 + 4) + ' 58H' + (x2 - 4) + 'Q' + x2 + ' 58 ' + x2 + ' 54V' + h + '"/>' +
+      '<path class="d-trait d-bord" pathLength="1" d="M' + (x1 - 1.5) + ' ' + h + 'H' + (x2 + 1.5) + '"/>' +
+      '<path class="d-meche" d="M32 ' + (h + 8) + 'V' + (h + 3) + '"/>' +
+      '<path class="d-flamme" d="M32 ' + (h - 6) + 'C35 ' + (h - 2) + ' 35 ' + (h + 2) + ' 32 ' + (h + 3) + 'C29 ' + (h + 2) + ' 29 ' + (h - 2) + ' 32 ' + (h - 6) + 'Z"/>';
+  };
+  var DESSINS = {
+    bougie: { petit: pot(17, 47, 22), grand: pot(20, 44, 40) },
+    fondant: {
+      petit: '<path class="d-cire d-forme" pathLength="1" d="M32 57C24 51 21 47 21 43.5C21 40.5 23.5 38.5 26 38.5C28.5 38.5 30.5 40 32 42C33.5 40 35.5 38.5 38 38.5C40.5 38.5 43 40.5 43 43.5C43 47 40 51 32 57Z"/>',
+      moyen: '<path class="d-cire d-forme" pathLength="1" d="M18 57C12 57 10 52.5 12 49C13.5 46.5 16.5 45.5 19 46.5C19.5 40.5 24 37 29 37.5C33.5 38 36.5 41 37.5 44.5C40 42.5 44 42.5 46.5 45C49 47.5 48.5 50.5 48 51C52 51 54 53.5 53 55.5C52.5 56.5 51.5 57 50 57Z"/>',
+      grand: '<path class="d-cire d-forme" pathLength="1" d="M32 57C20 57 13 50 13 41C13 34 17 29 22 27C21 22 25 18 30 19C32 16 37 16 39 19C44 19 47 23 46 27C51 29 54 34 53 41C52 50 45 57 32 57Z"/>' +
+        '<path class="d-trait d-detail" pathLength="1" d="M32 50C25 50 21 45 22 39C23 34 28 31 32 33C36 31 41 34 42 39C43 45 39 50 32 50ZM32 33C30 36 30 40 33 42C36 41 36 37 34 35"/>'
+    }
+  };
+
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var euros = function (n) {
@@ -90,18 +109,21 @@
   }
 
   function texteSms() {
-    var t = 'Bonjour, je voudrais commander :\n';
+    var prenom = ($('[data-prenom]').value || '').trim();
+    var t = 'Bonjour, ' + (prenom ? 'c\'est ' + prenom + '. Je' : 'je') + ' voudrais commander :\n';
     commande.forEach(function (l) {
       var d = ligne(l);
       t += '- ' + l.q + ' ' + d.texte + ' (' + euros(d.total) + ')\n';
     });
     t += 'Total : ' + euros(total()) + '\n';
-    t += 'Mon prénom : ';
+    var plus = ($('[data-precision]').value || '').trim();
+    if (plus) t += plus + '\n';
+    t += 'Merci !';
     return t;
   }
 
   /* ---------- Compteurs, barre du bas ---------- */
-  function majCompteurs() {
+  function majCompteurs(surPlace) {
     var n = nbArticles();
     $$('[data-nb]').forEach(function (e) { e.textContent = n; e.hidden = n === 0; });
     var barre = $('[data-barre]');
@@ -109,35 +131,96 @@
     document.body.classList.toggle('avec-barre', n > 0);
     $('[data-barre-nb]').textContent = n + (n > 1 ? ' articles' : ' article');
     $('[data-barre-total]').textContent = euros(total());
-    if ($('[data-panier]').open) dessinerPanier();
+    if ($('[data-panier]').open && !surPlace) dessinerPanier();
   }
 
   /* ---------- Panier ---------- */
-  function dessinerPanier() {
+  /* Un chiffre qui change roule vers le haut (ou le bas) */
+  function rouler(el, texte, monte) {
+    if (calme || el.textContent === texte) { el.textContent = texte; return; }
+    var ancien = el.querySelector('.r-new');
+    el.innerHTML = '<span class="roule' + (monte ? '' : ' bas') + '"><span class="r-old">' + (ancien ? ancien.textContent : el.textContent) + '</span><span class="r-new">' + texte + '</span></span>';
+  }
+  function sauter(el) { el.classList.remove('saute'); void el.offsetWidth; el.classList.add('saute'); }
+
+  var VIDE = '<div class="vide"><svg viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M20 26V54Q20 58 24 58H40Q44 58 44 54V26M18.5 26H45.5"/><path d="M32 34V29"/></svg>' +
+    '<p>Votre commande est vide pour l\'instant.<br>Choisissez un parfum et touchez « Ajouter ».</p></div>';
+
+  /* Message relu avant les SMS (mis à jour à chaque lettre du prénom) */
+  function majMessage() {
+    var t = texteSms();
+    $('[data-sms]').href = 'sms:' + TEL + '?&body=' + encodeURIComponent(t);
+    $('[data-sms-texte]').value = t;
+    $('[data-bulle]').textContent = t;
+  }
+
+  /* Change de vue dans la fenêtre : la nouvelle glisse depuis le côté */
+  function vue(nom) {
+    var avant = $('.panier-vue:not([hidden])');
+    var apres = $('[data-vue="' + nom + '"]');
+    if (avant === apres) return;
+    var sens = nom === 'liste' || (nom === 'envoi' && avant && avant.dataset.vue === 'merci') ? -1 : 1;
+    if (avant) avant.hidden = true;
+    apres.hidden = false;
+    if (nom === 'envoi') {
+      majMessage();
+      /* Sur un ordinateur, l'aide pour envoyer depuis le téléphone est ouverte d'office */
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) $('.ordi').open = true;
+    }
+    if (!calme && avant && apres.animate) apres.animate([{ opacity: 0, transform: 'translateX(' + 40 * sens + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.16, 1, .3, 1)' });
+    var t = $('[data-panier] .panier-tete h2');
+    t.textContent = nom === 'liste' ? 'Ma commande' : nom === 'envoi' ? 'Votre message' : 'Merci\u00a0!';
+  }
+
+  function dessinerPanier(cascade) {
     var corps = $('[data-panier-corps]');
     var pied = $('[data-panier-pied]');
     if (!commande.length) {
-      corps.innerHTML = '<p class="vide">Votre commande est vide pour l\'instant.<br>Choisissez un parfum et touchez « Ajouter ».</p>';
+      corps.innerHTML = VIDE;
       pied.hidden = true;
       return;
     }
     pied.hidden = false;
+    corps.classList.toggle('cascade', !!cascade);
     corps.innerHTML = commande.map(function (l, i) {
       var d = ligne(l);
-      return '<div class="art">' +
+      return '<div class="art" style="--i:' + i + '">' +
         '<div class="art-nom">' + d.texte.charAt(0).toUpperCase() + d.texte.slice(1) + '<span>' + euros(d.prix) + ' l\'unité</span></div>' +
         '<div class="qte qte-petit">' +
           '<button type="button" data-p-moins="' + i + '" aria-label="Un de moins">−</button>' +
-          '<output>' + l.q + '</output>' +
+          '<output data-q>' + l.q + '</output>' +
           '<button type="button" data-p-plus="' + i + '" aria-label="Un de plus">+</button>' +
         '</div>' +
-        '<strong class="art-prix">' + euros(d.total) + '</strong>' +
+        '<strong class="art-prix" data-art-prix>' + euros(d.total) + '</strong>' +
       '</div>';
     }).join('') + '<button type="button" class="lien vider" data-vider>Vider la commande</button>';
     $('[data-panier-total]').textContent = euros(total());
-    var t = texteSms();
-    $('[data-sms]').href = 'sms:' + TEL + '?&body=' + encodeURIComponent(t);
-    $('[data-sms-texte]').value = t;
+    majMessage();
+  }
+
+  /* + / − dans la fenêtre : la ligne change sur place, elle s'en va en glissant à zéro */
+  function changerQte(i, delta, bouton) {
+    var l = commande[i];
+    var avantTotal = total();
+    var rangee = bouton.closest('.art');
+    if (l.q + delta <= 0) {
+      var finir = function () { commande.splice(i, 1); garder(); majCompteurs(); dessinerPanier(); };
+      if (calme || !rangee.animate) return finir();
+      rangee.style.overflow = 'hidden';
+      rangee.animate([
+        { opacity: 1, transform: 'none', height: rangee.offsetHeight + 'px' },
+        { opacity: 0, transform: 'translateX(-30px)', height: rangee.offsetHeight + 'px', offset: 0.5 },
+        { opacity: 0, transform: 'translateX(-30px)', height: '0px', paddingTop: '0px', paddingBottom: '0px' }
+      ], { duration: 420, easing: 'cubic-bezier(.65, 0, .35, 1)', fill: 'forwards' }).onfinish = finir;
+      return;
+    }
+    l.q += delta; garder();
+    var q = $('[data-q]', rangee);
+    q.textContent = l.q; sauter(q);
+    rouler($('[data-art-prix]', rangee), euros(ligne(l).total), delta > 0);
+    rouler($('[data-panier-total]'), euros(total()), total() >= avantTotal);
+    majCompteurs(true);
+    majMessage();
   }
 
   function ouvrir(dlg) {
@@ -167,15 +250,24 @@
   document.addEventListener('click', function (e) {
     var c = e.target.closest('button, a');
     if (!c) return;
-    if (c.hasAttribute('data-ouvrir-panier')) { dessinerPanier(); ouvrir($('[data-panier]')); }
+    if (c.hasAttribute('data-ouvrir-panier')) { vue('liste'); dessinerPanier(true); ouvrir($('[data-panier]')); }
+    else if (c.hasAttribute('data-vers-envoi')) { vue('envoi'); }
+    else if (c.hasAttribute('data-vers-liste')) { dessinerPanier(); vue('liste'); }
+    else if (c.hasAttribute('data-sms')) {
+      if (!($('[data-prenom]').value || '').trim()) {
+        e.preventDefault();
+        var p = $('[data-prenom]');
+        p.focus(); p.closest('.champ').classList.remove('manque'); void p.offsetWidth; p.closest('.champ').classList.add('manque');
+        toast('Indiquez votre prénom, pour qu\'elle sache qui commande');
+        return;
+      }
+      setTimeout(function () { vue('merci'); }, 700);
+    }
+    else if (c.hasAttribute('data-fini')) { commande = []; garder(); majCompteurs(); fermer($('[data-panier]')); toast('Merci pour votre commande\u00a0!'); }
     else if (c.hasAttribute('data-ouvrir-mentions')) ouvrir($('[data-mentions]'));
     else if (c.hasAttribute('data-fermer')) fermer(c.closest('dialog'));
-    else if (c.hasAttribute('data-p-plus')) { commande[+c.dataset.pPlus].q++; garder(); majCompteurs(); }
-    else if (c.hasAttribute('data-p-moins')) {
-      var i = +c.dataset.pMoins;
-      if (--commande[i].q <= 0) commande.splice(i, 1);
-      garder(); majCompteurs();
-    }
+    else if (c.hasAttribute('data-p-plus')) changerQte(+c.dataset.pPlus, 1, c);
+    else if (c.hasAttribute('data-p-moins')) changerQte(+c.dataset.pMoins, -1, c);
     else if (c.hasAttribute('data-vider')) { commande = []; garder(); majCompteurs(); }
     else if (c.hasAttribute('data-copier')) {
       var ta = $('[data-sms-texte]');
@@ -274,21 +366,23 @@
     var curseur = document.createElement('span');
     curseur.className = 'format-curseur'; curseur.setAttribute('aria-hidden', 'true');
     formats.appendChild(curseur);
-    var ECHELLE = type === 'bougie' ? { petit: 0.9, grand: 1 } : { petit: 0.88, moyen: 0.94, grand: 1 };
+    /* Chaque format a son petit dessin, à la même échelle : on voit la différence de taille */
+    $$('.format', bloc).forEach(function (l) {
+      var d = DESSINS[type][$('input', l).value];
+      if (!d) return;
+      var span = document.createElement('span');
+      span.className = 'format-dessin';
+      span.setAttribute('aria-hidden', 'true');
+      span.innerHTML = '<svg viewBox="0 0 64 64">' + d + '</svg>';
+      l.insertBefore(span, l.firstChild);
+    });
     function placer() {
       var l = $('input[name="' + cle + '-format"]:checked', bloc).closest('.format');
       curseur.style.transform = 'translate(' + l.offsetLeft + 'px,' + l.offsetTop + 'px)';
       curseur.style.width = l.offsetWidth + 'px'; curseur.style.height = l.offsetHeight + 'px';
-      fig.style.setProperty('--echelle', ECHELLE[format()]);
     }
     window.addEventListener('resize', placer);
     var dernier = PRIX[type][format()];
-    function rouler(el, texte, monte) {
-      if (calme || el.textContent === texte) { el.textContent = texte; return; }
-      var ancien = el.querySelector('.r-new');
-      el.innerHTML = '<span class="roule' + (monte ? '' : ' bas') + '"><span class="r-old">' + (ancien ? ancien.textContent : el.textContent) + '</span><span class="r-new">' + texte + '</span></span>';
-    }
-    function sauter(el) { el.classList.remove('saute'); void el.offsetWidth; el.classList.add('saute'); }
 
     function maj() {
       $('[data-val]', bloc).textContent = etat.q;
@@ -329,6 +423,15 @@
     t.textContent = m; t.classList.add('vu');
     clearTimeout(tt); tt = setTimeout(function () { t.classList.remove('vu'); }, 2200);
   }
+
+  var champPrenom = $('[data-prenom]');
+  try { champPrenom.value = localStorage.getItem(CLE + '.prenom') || ''; } catch (e) {}
+  champPrenom.addEventListener('input', function () {
+    champPrenom.closest('.champ').classList.remove('manque');
+    try { localStorage.setItem(CLE + '.prenom', champPrenom.value.trim()); } catch (e) {}
+    majMessage();
+  });
+  $('[data-precision]').addEventListener('input', majMessage);
 
   $('[data-annee]').textContent = new Date().getFullYear();
   majCompteurs();

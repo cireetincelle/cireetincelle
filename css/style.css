@@ -420,7 +420,7 @@ html { scrollbar-gutter: stable; }
 .piste::-webkit-scrollbar { display: none; }
 .diapo { flex: 0 0 84%; margin: 0; scroll-snap-align: start; transition: opacity .6s var(--sortie), transform .6s var(--sortie); }
 .diapo:not(.active) { opacity: .5; transform: scale(.95); }
-.diapo img, .diapo .sans-photo { width: 100%; aspect-ratio: 3 / 3.4; object-fit: cover; border-radius: 4px; background: var(--sable); }
+.diapo img, .diapo .sans-photo { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; background: var(--sable); }
 .legende { display: flex; align-items: center; gap: 12px; margin-top: 14px; min-height: 44px; }
 .legende-nom { font-family: var(--plume); font-style: italic; font-size: 1.35rem; line-height: 1.2; flex: 1; min-width: 0; }
 .legende-nom span { display: block; font-family: var(--sans); font-style: normal; font-size: .82rem; color: var(--doux); }
@@ -497,9 +497,9 @@ html { scrollbar-gutter: stable; }
 .etape h2 { font-size: clamp(2rem, 8.5vw, 3.2rem); margin-bottom: 10px; text-wrap: balance; }
 .etape h2 em { color: #7A4B45; }
 .etape-texte { color: var(--doux); margin-bottom: 18px; max-width: 28em; }
-.senteurs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
-.senteurs button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 16px; border: 1px solid var(--ligne); border-radius: 99px; background: var(--papier); color: var(--encre); font: italic 400 1.15rem var(--plume); cursor: pointer; transition: border-color .3s ease, background-color .3s ease, transform .2s var(--sortie); }
-.senteurs button::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--c, currentColor); transition: transform .3s var(--sortie); }
+.senteurs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 22px; }
+.senteurs button { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; min-height: 40px; padding: 4px 13px; border: 1px solid var(--ligne); border-radius: 99px; background: var(--papier); color: var(--encre); font: italic 400 1.05rem var(--plume); cursor: pointer; transition: border-color .3s ease, background-color .3s ease, transform .2s var(--sortie); }
+.senteurs button::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--c, currentColor); transition: transform .3s var(--sortie); }
 .senteurs button:active { transform: scale(.96); }
 .senteurs button.vu { border-color: var(--encre); background: color-mix(in srgb, var(--c) 14%, var(--papier)); }
 .senteurs button.vu::before { transform: scale(1.3); }
@@ -528,7 +528,31 @@ html { scrollbar-gutter: stable; }
 .format:has(input:checked) .prix { animation: prix-pop .45s var(--sortie); }
 @keyframes prix-pop { 40% { transform: scale(1.12); } }
 .format .prix { display: inline-block; transform-origin: left center; }
-.choix-photo .diapo img { transform: scale(var(--echelle, 1)); transform-origin: 50% 100%; transition: transform .6s cubic-bezier(.3, 1.25, .5, 1); }
+/* Petit dessin de chaque format, à la même échelle : le choisi se remplit de cire et s'allume */
+.format { align-content: start; }
+.format-dessin { display: block; width: 76px; height: 76px; margin: -8px 0 2px -10px; }
+.format-dessin svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.format-dessin path { fill: none; stroke: var(--doux); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s ease; }
+.format-dessin .d-cire { fill: color-mix(in srgb, var(--t, #E7D5B5) 70%, var(--papier)); stroke: none; transform-origin: 50% 56px; transform: scaleY(0); transition: transform .5s var(--sortie), fill .5s ease; }
+.format-dessin .d-forme { stroke: var(--doux); fill: transparent; transform: none; transform-origin: 50% 57px; }
+.format-dessin .d-meche { stroke: var(--doux); stroke-width: 1.2; }
+.format-dessin .d-flamme { fill: #E9A23B; stroke: none; opacity: 0; transform-origin: 32px 100%; transform-box: fill-box; }
+.format:has(input:checked) .d-trait,
+.format:has(input:checked) .d-meche { stroke: var(--encre); }
+.format:has(input:checked) .d-trait { stroke-dasharray: 1; animation: d-trace .7s var(--sortie); }
+.format:has(input:checked) .d-cire:not(.d-forme) { transform: scaleY(1); transition-delay: .25s; }
+.format:has(input:checked) .d-forme { stroke: var(--encre); fill: color-mix(in srgb, var(--t, #E7D5B5) 70%, var(--papier)); stroke-dasharray: 1; animation: d-trace .7s var(--sortie), d-pose .6s .1s cubic-bezier(.3, 1.4, .5, 1); }
+.format:has(input:checked) .d-flamme { opacity: 1; animation: d-allume .5s .55s var(--sortie) backwards, d-vacille 1.8s 1.05s ease-in-out infinite; }
+@keyframes d-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes d-pose { from { transform: scale(.7); } }
+@keyframes d-allume { from { opacity: 0; transform: scale(.2); } }
+@keyframes d-vacille { 50% { transform: scale(.9, 1.08) rotate(3deg); } }
+@media (max-width: 420px) {
+  .formats-3 .format { grid-template-columns: 46px 1fr auto; }
+  .formats-3 .format-dessin { grid-row: 1 / 3; width: 46px; height: 46px; margin: 0; align-self: center; }
+  .formats-3 .format .prix { grid-column: 3; }
+}
+@media (prefers-reduced-motion: reduce) { .format-dessin * { animation: none !important; transition: none !important; } }
 .roule { display: inline-grid; overflow: hidden; vertical-align: bottom; }
 .roule > span { grid-area: 1 / 1; }
 .r-old { animation: r-monte-sort .38s var(--sortie) forwards; }
@@ -564,3 +588,46 @@ html { scrollbar-gutter: stable; }
 .conseils li { position: relative; padding-left: 22px; color: var(--doux); line-height: 1.55; }
 .conseils li::before { content: ''; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 @media (min-width: 760px) { .conseils-grille { grid-template-columns: 1fr 1fr; gap: 56px; } }
+
+/* Aucun mot coupé en deux : noms de parfums et de formats restent entiers */
+body { hyphens: manual; overflow-wrap: normal; }
+.parfum, .format-nom, .legende-nom, .lot h3, .btn { white-space: nowrap; }
+h1, h2, h3, .etape-texte, .chapo { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
+/* --- Fenêtre « Ma commande » : vues liste / message / merci, lignes qui arrivent une à une --- */
+.panier-vues { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.panier-vue { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.panier-vue[hidden] { display: none; }
+.panier-corps.cascade .art { animation: art-entre .5s var(--sortie) both; animation-delay: calc(.08s + var(--i, 0) * .06s); }
+.art { animation: none; }
+@keyframes art-entre { from { opacity: 0; transform: translateY(14px); } }
+.art-prix { display: inline-block; justify-self: end; }
+.vide { display: grid; justify-items: center; gap: 10px; }
+.vide svg { width: 64px; height: 64px; overflow: visible; }
+.vide path { fill: none; stroke: var(--doux); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.vide path[pathLength] { stroke-dasharray: 1; animation: d-trace 1s .1s var(--sortie) backwards; }
+.vide p { margin: 0; }
+
+.envoi { display: grid; gap: 16px; padding-top: 16px; padding-bottom: 16px; }
+.retour { justify-self: start; color: var(--doux); font-size: .92rem; }
+.champ { display: grid; gap: 6px; font-weight: 500; font-size: .95rem; }
+.champ small { font-weight: 400; font-size: .88rem; color: var(--doux); }
+.champ input, .champ textarea { width: 100%; min-height: 48px; padding: 11px 14px; font: 1rem/1.4 var(--sans); color: var(--encre); background: var(--creme); border: 1px solid var(--ligne); border-radius: 6px; resize: none; transition: border-color .2s ease, box-shadow .2s ease; }
+.champ input:focus, .champ textarea:focus { outline: none; border-color: var(--encre); box-shadow: inset 0 0 0 1px var(--encre); }
+.champ.manque input { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); animation: secoue .4s ease; }
+@keyframes secoue { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+.bulle-titre { margin: 4px 0 -8px; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--doux); }
+.bulle { position: relative; justify-self: end; max-width: 92%; padding: 12px 15px; border-radius: 18px 18px 4px 18px; background: #3A7BF0; color: #fff; font-size: .93rem; line-height: 1.45; white-space: pre-wrap; animation: bulle-entre .5s var(--sortie); }
+@keyframes bulle-entre { from { opacity: 0; transform: translateY(10px) scale(.96); transform-origin: 100% 100%; } }
+
+.merci { display: grid; justify-items: center; text-align: center; gap: 10px; padding-top: 28px; padding-bottom: 20px; }
+.merci h3 { font-size: 1.7rem; }
+.merci p { margin: 0; color: var(--doux); max-width: 26em; }
+.merci-dessin { width: 84px; height: 84px; overflow: visible; }
+.merci-dessin path { fill: none; stroke: var(--encre); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.merci-dessin .m-pot { stroke-dasharray: 1; animation: d-trace .9s var(--sortie) backwards; }
+.merci-dessin .m-flamme { fill: #E9A23B; stroke: none; transform-box: fill-box; transform-origin: 50% 100%; animation: d-allume .5s .7s var(--sortie) backwards, d-vacille 1.8s 1.2s ease-in-out infinite; }
+.panier-pied .btn-large + .btn-large { margin-top: 10px; }
+.panier-pied .btn-large { width: 100%; }
+@media (prefers-reduced-motion: reduce) { .panier-corps.cascade .art, .bulle, .merci-dessin *, .vide path { animation: none !important; } }
