@@ -15,13 +15,15 @@
     { id: 'musc', nom: 'Musc', t: '#E3D3C7', f: 'fondant-musc', fondantSeul: true },
     { id: 'coton', nom: 'Fleur de coton', t: '#9FC9CB', b: 'bougie-fleur-de-coton', f: 'fondant-fleur-de-coton' },
     { id: 'poudree', nom: 'Étreinte poudrée', t: '#A9C3DB', f: 'fondant-etreinte-poudree', fondantSeul: true },
-    { id: 'lotus', nom: 'Fleur de lotus', t: '#F0CFCB', b: 'bougie-fleur-de-lotus' },
+    { id: 'lotus', nom: 'Fleur de lotus', t: '#F0CFCB', b: 'bougie-fleur-de-lotus', bougieSeule: true },
     { id: 'vanille', nom: 'Vanille', t: '#E7D5B5', b: 'bougie-vanille' },
     { id: 'sakura', nom: 'Fleur de sakura', t: '#E9C6CE', b: 'bougie-sakura', f: 'fondant-sakura' },
     { id: 'patchouli', nom: 'Patchouli', t: '#C9A98A', b: 'bougie-patchouli', f: 'fondant-patchouli' },
     { id: 'ylang', nom: 'Ylang Musc', t: '#EFDF8A', b: 'bougie-ylang-musc', f: 'fondant-ylang-musc' },
     { id: 'pivoine', nom: 'Pivoine', t: '#EBA7AE', b: 'bougie-pivoine', f: 'fondant-pivoine' },
-    { id: 'rose', nom: 'Rose', t: '#C9537A', f: 'fondant-rose', fondantSeul: true }
+    { id: 'rose', nom: 'Rose', t: '#C9537A', f: 'fondant-rose', fondantSeul: true },
+    { id: 'bubblegum', nom: 'Bubble gum', t: '#F2A7C8', fondantSeul: true },
+    { id: 'lys', nom: 'Lys', t: '#FFFAEE', fondantSeul: true }
   ];
 
   var PRIX = {
@@ -69,6 +71,8 @@
     return (Math.round(n * 100) / 100).toLocaleString('fr-FR', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €';
   };
   var parfum = function (id) { return PARFUMS.filter(function (p) { return p.id === id; })[0]; };
+  /* Certains parfums n'existent qu'en bougie ou qu'en fondant (les lots sont des fondants) */
+  var existe = function (p, type) { return type === 'bougie' ? !p.fondantSeul : !p.bougieSeule; };
 
   /* ---------- Commande (gardée dans le navigateur) ---------- */
   var commande = [];
@@ -94,7 +98,7 @@
     try {
       if (!l || typeof l !== 'object') return false;
       l.q = Math.min(99, Math.max(1, Math.round(Number(l.q)) || 1));
-      if (l.parfum && !parfum(l.parfum)) return false;
+      if (l.parfum && (!parfum(l.parfum) || !existe(parfum(l.parfum), l.type))) return false;
       var d = ligne(l);
       return typeof d.texte === 'string' && isFinite(d.total);
     } catch (e) { return false; }
@@ -313,7 +317,7 @@
   /* ---------- Choix bougie / fondant ---------- */
   $$('[data-produit]').forEach(function (bloc) {
     var type = bloc.dataset.produit;
-    var liste = PARFUMS.filter(function (p) { return type === 'fondant' || !p.fondantSeul; });
+    var liste = PARFUMS.filter(function (p) { return existe(p, type); });
     var cle = type === 'bougie' ? 'b' : 'f';
     var etat = { parfum: (liste.filter(function (p) { return p[cle]; })[0] || liste[0]).id, q: 1 };
 
@@ -440,7 +444,7 @@
   /* Listes de parfums des lots */
   $$('[data-parfum-lot]').forEach(function (sel) {
     sel.innerHTML = '<option value="">Au choix, je précise par SMS</option>' +
-      PARFUMS.map(function (p) { return '<option value="' + p.id + '">' + p.nom + '</option>'; }).join('');
+      PARFUMS.filter(function (p) { return existe(p, 'fondant'); }).map(function (p) { return '<option value="' + p.id + '">' + p.nom + '</option>'; }).join('');
   });
 
   /* ---------- Petit message ---------- */

@@ -421,6 +421,7 @@ html { scrollbar-gutter: stable; }
 .diapo { flex: 0 0 84%; margin: 0; scroll-snap-align: start; transition: opacity .6s var(--sortie), transform .6s var(--sortie); }
 .diapo:not(.active) { opacity: .5; transform: scale(.95); }
 .diapo img, .diapo .sans-photo { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; background: var(--sable); }
+.diapo .sans-photo { background: radial-gradient(circle at 50% 42%, var(--t) 0 26%, transparent 27%), var(--sable); }
 .legende { display: flex; align-items: center; gap: 12px; margin-top: 14px; min-height: 44px; }
 .legende-nom { font-family: var(--plume); font-style: italic; font-size: 1.35rem; line-height: 1.2; flex: 1; min-width: 0; }
 .legende-nom span { display: block; font-family: var(--sans); font-style: normal; font-size: .82rem; color: var(--doux); }
